@@ -1,16 +1,32 @@
-<div class="wrap">
-  <a class="brand" href="{{root}}index.html" aria-label="Shattered Isles home"><span class="brand-mark">SI</span><span>Shattered Isles</span></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  <nav class="navlinks" id="navlinks" aria-label="Site">
-    <a href="{{root}}index.html" data-nav="home">Home</a>
-    <a href="{{root}}play.html" data-nav="play">Play</a>
-    <a href="{{root}}guides.html" data-nav="guides">Guides</a>
-    <a href="{{root}}changelog.html" data-nav="changelog">Changelog</a>
-    <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
-  </nav>
-  <div class="nav-right">
-    <a class="nav-status" id="navStatus" data-state="loading" href="{{root}}play.html#connect" title="Server status">
-      <span class="dot"></span><span class="label">checking</span>
-    </a>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="{{root}}index.html" aria-label="Shattered Isles home"><img class="brand-logo" src="{{root}}assets/brand/shattered-isles.svg" alt="Shattered Isles" /></a>
+    <div class="nav-status" data-state="loading">
+      <button type="button" class="nav-status-toggle" aria-expanded="false" aria-controls="nav-status-panel">
+        <span class="nav-status-dot" aria-hidden="true"></span><span class="nav-status-label">Server</span>
+      </button>
+      <div class="nav-status-panel" id="nav-status-panel" role="region" aria-label="Server status and how to connect" hidden>
+        <p class="nav-status-head"><span class="nav-status-dot" aria-hidden="true"></span><strong class="nav-status-title">Checking the server</strong></p>
+        <p class="nav-status-sub">Online state of the Dauntless 1.14.7 server, checked every minute.</p>
+        <h3 class="nav-status-h">Connect in the launcher</h3>
+        <table class="nav-status-connect">
+          <tbody>
+            <tr><th scope="row">Host</th><td><code>dauntless.eclipseforge.xyz</code></td><td><button type="button" class="nav-copy" data-copy="dauntless.eclipseforge.xyz">Copy</button></td></tr>
+            <tr><th scope="row">Worlds</th><td><code>UDP 8780-8790</code></td><td><button type="button" class="nav-copy" data-copy="8780-8790">Copy</button></td></tr>
+            <tr><th scope="row">Version</th><td><code>1.14.7</code></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="nav-status-links"><a href="{{root}}play.html">Play</a><a href="{{root}}guides.html">Guides</a><a href="https://github.com/EclipseKnight">GitHub</a></p>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+    <nav id="site-menu" aria-label="Main">
+      <a class="navlink" href="{{root}}index.html" data-nav="home">Home</a>
+      <a class="navlink" href="{{root}}play.html" data-nav="play">Play</a>
+      <a class="navlink" href="{{root}}guides.html" data-nav="guides">Guides</a>
+      <a class="navlink" href="{{root}}changelog.html" data-nav="changelog">Changelog</a>
+      <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+    </nav>
   </div>
-</div>
+</header>

@@ -1,8 +1,9 @@
 # Shattered Isles site
 
 Static site for the Dauntless 1.14.7 community server, built the same way as the Hunsterverse
-MHF site (`EclipseKnight/hvmhfz.eclipseforge.xyz`): plain HTML/CSS/JS, a generated shared shell,
-checkers in `dev/`, and a changelog entry with every change.
+MHF site (`EclipseKnight/hvmhfz.eclipseforge.xyz`), and wearing its theme: `css/styles.css` is the
+Hunsterverse theme file copied whole, `css/dauntless.css` holds a few additions, and the shell,
+page classes and changelog markup follow theirs.
 
 Live URL (interim, while the hunsterverse.net record is pending):
 `https://eclipseknight.github.io/dauntless-site/`. Future custom domain: `https://dauntless.hunsterverse.net`.
@@ -30,9 +31,10 @@ Open `http://127.0.0.1:8130/`.
 ```
 index.html play.html guides.html changelog.html credits.html 404.html
 guides/install-linux.html guides/install-windows.html
-css/styles.css
-js/nav.js js/play.js js/time.js
-assets/favicon.svg
+css/styles.css          theme copied from the Hunsterverse site
+css/dauntless.css       small additions (tile grid, panel overrides, copy rows, checklist)
+js/nav.js js/play.js
+assets/favicon.svg assets/brand/shattered-isles.svg
 dev/shell/{nav.html,footer.html,pages.json}
 dev/site-shell.py dev/check-site.py
 ```
@@ -48,6 +50,12 @@ dev/site-shell.py dev/check-site.py
   entry with `<time class="cl-when" datetime="...Z">` stamps, newest first.
 - **Bump `?v=N`** on `css/styles.css`, `js/nav.js`, `js/play.js`, `js/time.js` in every page when the
   file changes (the CDN caches them).
+- **Theme:** do not edit `css/styles.css` by hand; it is a copy of the Hunsterverse theme. Put changes in
+  `css/dauntless.css`. Re-copy the theme only when the upstream file changes.
+- **Steps:** in this theme an `ol.steps` item needs its content in one wrapper (`<li><div>...</div></li>`);
+  a bare `<strong>` plus text collapses the text into the number column.
+- **Changelog markup:** month fold > day fold > topic section, `time.cl-when` per entry, topics listed
+  under the day heading; same as the Hunsterverse changelog (see `docs/MHF-AUDIT.md` in the launcher repo).
 - **No upstream artwork.** No Dauntless Forever or Mystic Paradox logos; text mark only.
 - **Verify before pushing:** `python3 dev/check-site.py`, then cache-busted `curl` against the live
   page after the build finishes.

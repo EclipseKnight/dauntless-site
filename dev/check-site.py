@@ -58,7 +58,8 @@ for path in HTML:
         if not f.exists():
             errors.append(f"{rel}: missing target {href}")
 
-    current = html.count('aria-current="page"')
+    header_match = re.search(r'<header class="site-nav">.*?</header>', html, re.S)
+    current = header_match.group(0).count('aria-current="page"') if header_match else 0
     expected = 1 if PAGES.get(rel, {}).get("nav") else 0
     if current != expected:
         errors.append(f"{rel}: aria-current count {current}, expected {expected}")

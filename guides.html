@@ -10,65 +10,92 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css?v=1">
+<link rel="stylesheet" href="css/dauntless.css?v=1">
 </head>
-<body>
-<header class="site-nav">
+<body class="public-page">
 <!-- shell:header:start -->
-<div class="wrap">
-  <a class="brand" href="index.html" aria-label="Shattered Isles home"><span class="brand-mark">SI</span><span>Shattered Isles</span></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  <nav class="navlinks" id="navlinks" aria-label="Site">
-    <a href="index.html" data-nav="home">Home</a>
-    <a href="play.html" data-nav="play">Play</a>
-    <a href="guides.html" data-nav="guides" aria-current="page">Guides</a>
-    <a href="changelog.html" data-nav="changelog">Changelog</a>
-    <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
-  </nav>
-  <div class="nav-right">
-    <a class="nav-status" id="navStatus" data-state="loading" href="play.html#connect" title="Server status">
-      <span class="dot"></span><span class="label">checking</span>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Shattered Isles home"><img class="brand-logo" src="assets/brand/shattered-isles.svg" alt="Shattered Isles" /></a>
+    <div class="nav-status" data-state="loading">
+      <button type="button" class="nav-status-toggle" aria-expanded="false" aria-controls="nav-status-panel">
+        <span class="nav-status-dot" aria-hidden="true"></span><span class="nav-status-label">Server</span>
+      </button>
+      <div class="nav-status-panel" id="nav-status-panel" role="region" aria-label="Server status and how to connect" hidden>
+        <p class="nav-status-head"><span class="nav-status-dot" aria-hidden="true"></span><strong class="nav-status-title">Checking the server</strong></p>
+        <p class="nav-status-sub">Online state of the Dauntless 1.14.7 server, checked every minute.</p>
+        <h3 class="nav-status-h">Connect in the launcher</h3>
+        <table class="nav-status-connect">
+          <tbody>
+            <tr><th scope="row">Host</th><td><code>dauntless.eclipseforge.xyz</code></td><td><button type="button" class="nav-copy" data-copy="dauntless.eclipseforge.xyz">Copy</button></td></tr>
+            <tr><th scope="row">Worlds</th><td><code>UDP 8780-8790</code></td><td><button type="button" class="nav-copy" data-copy="8780-8790">Copy</button></td></tr>
+            <tr><th scope="row">Version</th><td><code>1.14.7</code></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="nav-status-links"><a href="play.html">Play</a><a href="guides.html">Guides</a><a href="https://github.com/EclipseKnight">GitHub</a></p>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+    <nav id="site-menu" aria-label="Main">
+      <a class="navlink" href="index.html" data-nav="home">Home</a>
+      <a class="navlink" href="play.html" data-nav="play">Play</a>
+      <a class="navlink" href="guides.html" data-nav="guides" aria-current="page">Guides</a>
+      <a class="navlink" href="changelog.html" data-nav="changelog">Changelog</a>
+      <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<!-- shell:header:end -->
+
+<main id="content" class="wrap page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Guides</li></ol></nav>
+
+  <header class="page-head">
+    <h1>Guides</h1>
+    <p class="page-sub">The same instructions as the Play page, with the details that matter when something goes wrong.</p>
+  </header>
+
+  <div class="tile-grid">
+    <a class="tile" href="guides/install-linux.html">
+      <h3>Install on Linux</h3>
+      <p class="tile-meta">Wine, the prefix, the launcher, the runtime and the first launch on CachyOS, Arch, Ubuntu or Steam Deck.</p>
+    </a>
+    <a class="tile" href="guides/install-windows.html">
+      <h3>Install on Windows</h3>
+      <p class="tile-meta">Launcher install, SmartScreen, the game folder, the runtime and the first hunt on Windows 10 and 11.</p>
     </a>
   </div>
-</div>
-<!-- shell:header:end -->
-</header>
 
-<main>
-<section class="hero">
-  <div class="wrap">
-    <div class="kicker">Guides</div>
-    <h1>Setup, step by step</h1>
-    <p class="lead">The same instructions as the Play page, with the details that matter when something goes wrong.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="grid two">
-      <a class="tile" href="guides/install-linux.html">
-        <span class="tile-kicker">Linux</span>
-        <h3>Install on Linux</h3>
-        <p>Wine, the prefix, the launcher, the runtime and the first launch on CachyOS, Arch, Ubuntu or Steam Deck.</p>
-      </a>
-      <a class="tile" href="guides/install-windows.html">
-        <span class="tile-kicker">Windows</span>
-        <h3>Install on Windows</h3>
-        <p>Launcher install, SmartScreen, the game folder, the runtime and the first hunt on Windows 10 and 11.</p>
-      </a>
-    </div>
-    <p class="small muted" style="margin-top:18px">Coming later: rules in full, mods policy, account and save FAQ.</p>
-  </div>
-</section>
+  <p class="tile-meta">Coming later: rules in full, mods policy, account and save FAQ.</p>
 </main>
 
-<footer class="site-footer">
 <!-- shell:footer:start -->
-<div class="wrap">
-  <div>Shattered Isles is an unofficial community server. Not affiliated with Phoenix Labs or its successors. Dauntless assets belong to their owners.</div>
-  <div><a href="changelog.html">Changelog</a> &middot; <a href="https://github.com/EclipseKnight" rel="noopener">Source (AGPL-3.0)</a></div>
-</div>
-<!-- shell:footer:end -->
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Footer">
+      <div class="foot-col">
+        <h2 class="foot-head">Guides</h2>
+        <a href="play.html">Play</a>
+        <a href="guides/install-linux.html">Install on Linux</a>
+        <a href="guides/install-windows.html">Install on Windows</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Server</h2>
+        <a href="changelog.html">Changelog</a>
+        <a href="play.html#connect">Connect</a>
+        <a href="credits.html">Credits</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Community</h2>
+        <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+        <a href="https://frontier.hunsterverse.net/" rel="noopener">Hunsterverse</a>
+      </div>
+    </nav>
+    <p>Shattered Isles, a Dauntless 1.14.7 private server. Not affiliated with Phoenix Labs or its successors.</p>
+  </div>
 </footer>
+<!-- shell:footer:end -->
 <script src="js/nav.js?v=1"></script>
 </body>
 </html>

@@ -10,71 +10,99 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css?v=1">
+<link rel="stylesheet" href="css/dauntless.css?v=1">
 </head>
-<body>
-<header class="site-nav">
+<body class="public-page">
 <!-- shell:header:start -->
-<div class="wrap">
-  <a class="brand" href="index.html" aria-label="Shattered Isles home"><span class="brand-mark">SI</span><span>Shattered Isles</span></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  <nav class="navlinks" id="navlinks" aria-label="Site">
-    <a href="index.html" data-nav="home">Home</a>
-    <a href="play.html" data-nav="play">Play</a>
-    <a href="guides.html" data-nav="guides">Guides</a>
-    <a href="changelog.html" data-nav="changelog">Changelog</a>
-    <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
-  </nav>
-  <div class="nav-right">
-    <a class="nav-status" id="navStatus" data-state="loading" href="play.html#connect" title="Server status">
-      <span class="dot"></span><span class="label">checking</span>
-    </a>
-  </div>
-</div>
-<!-- shell:header:end -->
-</header>
-
-<main>
-<section class="hero">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-nav">
   <div class="wrap">
-    <div class="kicker">Credits</div>
-    <h1>Standing on other people's work</h1>
-    <p class="lead">Shattered Isles is a community project. These are the projects that make it possible.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="panel">
-      <div class="panel-body">
-        <table class="data">
-          <thead><tr><th>Project</th><th>Role</th><th>Licence</th></tr></thead>
+    <a class="brand" href="index.html" aria-label="Shattered Isles home"><img class="brand-logo" src="assets/brand/shattered-isles.svg" alt="Shattered Isles" /></a>
+    <div class="nav-status" data-state="loading">
+      <button type="button" class="nav-status-toggle" aria-expanded="false" aria-controls="nav-status-panel">
+        <span class="nav-status-dot" aria-hidden="true"></span><span class="nav-status-label">Server</span>
+      </button>
+      <div class="nav-status-panel" id="nav-status-panel" role="region" aria-label="Server status and how to connect" hidden>
+        <p class="nav-status-head"><span class="nav-status-dot" aria-hidden="true"></span><strong class="nav-status-title">Checking the server</strong></p>
+        <p class="nav-status-sub">Online state of the Dauntless 1.14.7 server, checked every minute.</p>
+        <h3 class="nav-status-h">Connect in the launcher</h3>
+        <table class="nav-status-connect">
           <tbody>
-            <tr><td><a href="https://github.com/pranav158/Mystic-Paradox" rel="noopener">Mystic Paradox</a></td><td>Server backend, Director, runtime and protocol</td><td>AGPL-3.0-only</td></tr>
-            <tr><td><a href="https://github.com/addison2k/DauntlessForever" rel="noopener">Dauntless Forever</a></td><td>Offline server packages used by the launcher</td><td>AGPL-3.0, branding reserved</td></tr>
-            <tr><td>Undaunted</td><td>1.6.2 server backend and loader</td><td>see upstream</td></tr>
-            <tr><td><a href="https://github.com/UE4SS-RE/RE-UE4SS" rel="noopener">UE4SS</a></td><td>Lua mod loader</td><td>MIT</td></tr>
-            <tr><td><a href="https://www.electronjs.org/" rel="noopener">Electron</a></td><td>Launcher shell</td><td>MIT</td></tr>
-            <tr><td><a href="https://www.mongodb.com/" rel="noopener">MongoDB</a></td><td>Server database</td><td>SSPL</td></tr>
-            <tr><td><a href="https://caddyserver.com/" rel="noopener">Caddy</a></td><td>TLS and reverse proxy</td><td>Apache-2.0</td></tr>
-            <tr><td><a href="https://www.winehq.org/" rel="noopener">Wine</a></td><td>Runs the game worlds on Linux</td><td>LGPL-2.1</td></tr>
-            <tr><td>Dauntless</td><td>The game, its assets and its worlds</td><td>&copy; Phoenix Labs and successors</td></tr>
+            <tr><th scope="row">Host</th><td><code>dauntless.eclipseforge.xyz</code></td><td><button type="button" class="nav-copy" data-copy="dauntless.eclipseforge.xyz">Copy</button></td></tr>
+            <tr><th scope="row">Worlds</th><td><code>UDP 8780-8790</code></td><td><button type="button" class="nav-copy" data-copy="8780-8790">Copy</button></td></tr>
+            <tr><th scope="row">Version</th><td><code>1.14.7</code></td><td></td></tr>
           </tbody>
         </table>
-        <p class="small muted" style="margin:14px 0 0">This server is not affiliated with, endorsed by or connected to Phoenix Labs or its successors. No game files are distributed here; you bring your own copy.</p>
+        <p class="nav-status-links"><a href="play.html">Play</a><a href="guides.html">Guides</a><a href="https://github.com/EclipseKnight">GitHub</a></p>
       </div>
     </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+    <nav id="site-menu" aria-label="Main">
+      <a class="navlink" href="index.html" data-nav="home">Home</a>
+      <a class="navlink" href="play.html" data-nav="play">Play</a>
+      <a class="navlink" href="guides.html" data-nav="guides">Guides</a>
+      <a class="navlink" href="changelog.html" data-nav="changelog">Changelog</a>
+      <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+    </nav>
   </div>
-</section>
+</header>
+<!-- shell:header:end -->
+
+<main id="content" class="wrap page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Credits</li></ol></nav>
+
+  <header class="page-head">
+    <h1>Credits</h1>
+    <p class="page-sub">Shattered Isles is a community project. These are the projects that make it possible.</p>
+  </header>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Project</th><th>Role</th><th>Licence</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/pranav158/Mystic-Paradox" rel="noopener">Mystic Paradox</a></td><td>Server backend, Director, runtime and protocol</td><td>AGPL-3.0-only</td></tr>
+          <tr><td><a href="https://github.com/addison2k/DauntlessForever" rel="noopener">Dauntless Forever</a></td><td>Offline server packages used by the launcher</td><td>AGPL-3.0, branding reserved</td></tr>
+          <tr><td>Undaunted</td><td>1.6.2 server backend and loader</td><td>see upstream</td></tr>
+          <tr><td><a href="https://github.com/UE4SS-RE/RE-UE4SS" rel="noopener">UE4SS</a></td><td>Lua mod loader</td><td>MIT</td></tr>
+          <tr><td><a href="https://www.electronjs.org/" rel="noopener">Electron</a></td><td>Launcher shell</td><td>MIT</td></tr>
+          <tr><td><a href="https://www.mongodb.com/" rel="noopener">MongoDB</a></td><td>Server database</td><td>SSPL</td></tr>
+          <tr><td><a href="https://caddyserver.com/" rel="noopener">Caddy</a></td><td>TLS and reverse proxy</td><td>Apache-2.0</td></tr>
+          <tr><td><a href="https://www.winehq.org/" rel="noopener">Wine</a></td><td>Runs the game worlds on Linux</td><td>LGPL-2.1</td></tr>
+          <tr><td>Dauntless</td><td>The game, its assets and its worlds</td><td>&copy; Phoenix Labs and successors</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tile-meta" style="margin-top:14px">This server is not affiliated with, endorsed by or connected to Phoenix Labs or its successors. No game files are distributed here; you bring your own copy.</p>
+  </section>
 </main>
 
-<footer class="site-footer">
 <!-- shell:footer:start -->
-<div class="wrap">
-  <div>Shattered Isles is an unofficial community server. Not affiliated with Phoenix Labs or its successors. Dauntless assets belong to their owners.</div>
-  <div><a href="changelog.html">Changelog</a> &middot; <a href="https://github.com/EclipseKnight" rel="noopener">Source (AGPL-3.0)</a></div>
-</div>
-<!-- shell:footer:end -->
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Footer">
+      <div class="foot-col">
+        <h2 class="foot-head">Guides</h2>
+        <a href="play.html">Play</a>
+        <a href="guides/install-linux.html">Install on Linux</a>
+        <a href="guides/install-windows.html">Install on Windows</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Server</h2>
+        <a href="changelog.html">Changelog</a>
+        <a href="play.html#connect">Connect</a>
+        <a href="credits.html">Credits</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Community</h2>
+        <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+        <a href="https://frontier.hunsterverse.net/" rel="noopener">Hunsterverse</a>
+      </div>
+    </nav>
+    <p>Shattered Isles, a Dauntless 1.14.7 private server. Not affiliated with Phoenix Labs or its successors.</p>
+  </div>
 </footer>
+<!-- shell:footer:end -->
 <script src="js/nav.js?v=1"></script>
 </body>
 </html>
