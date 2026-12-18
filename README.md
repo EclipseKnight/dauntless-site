@@ -4,8 +4,9 @@ Static site for the Dauntless 1.14.7 community server, built the same way as the
 MHF site (`EclipseKnight/hvmhfz.eclipseforge.xyz`): plain HTML/CSS/JS, a generated shared shell,
 checkers in `dev/`, and a changelog entry with every change.
 
-Proposed URL: `https://dauntless.hunsterverse.net` (GitHub Pages). The server API stays at
-`https://dauntless.eclipseforge.xyz`, which is compiled into the game runtime.
+Live URL (interim, while the hunsterverse.net record is pending):
+`https://eclipseknight.github.io/dauntless-site/`. Future custom domain: `https://dauntless.hunsterverse.net`.
+The server API stays at `https://dauntless.eclipseforge.xyz`, which is compiled into the game runtime.
 
 ## Status
 
@@ -37,7 +38,8 @@ dev/site-shell.py dev/check-site.py
 ## Rules
 
 - **Never hand-edit the header or footer.** Edit `dev/shell/nav.html` / `footer.html` and run
-  `python3 dev/site-shell.py`. Add new pages to `dev/shell/pages.json`.
+  `python3 dev/site-shell.py`. Add new pages to `dev/shell/pages.json`. Links in the shell use
+  `{{root}}` (filled as `../` per depth); links in pages are relative, never root-absolute.
 - **Every new page** gets a shell marker pair, a `pages.json` row, a tile or link from somewhere,
   and a check run.
 - **Changelog in the same push.** Every player-visible change gets a dated `<details class="cl-day">`
@@ -48,17 +50,20 @@ dev/site-shell.py dev/check-site.py
 - **Verify before pushing:** `python3 dev/check-site.py`, then cache-busted `curl` against the live
   page after the build finishes.
 
-## Deploy (pending)
+## Deploy
 
-1. Create the GitHub repo `EclipseKnight/dauntless-site` and push this tree.
-2. Settings -> Pages -> deploy from `main`; custom domain `dauntless.hunsterverse.net`.
-3. Cloudflare DNS: CNAME `dauntless` -> `eclipseknight.github.io`, proxy **off** for the first
-   certificate, then proxy can be on for the site only.
-4. The `.nojekyll` file must stay, or Pages builds with Jekyll.
-5. Status pill CORS: the backend response needs
-   `Access-Control-Allow-Origin: https://dauntless.hunsterverse.net`. That is a Caddy `header_down`
-   next to the existing reverse proxy for `dauntless.eclipseforge.xyz`; see
-   `shattered-isles-launcher/deploy/caddy/dauntless.caddyfile`.
+Live at `https://eclipseknight.github.io/dauntless-site/` (Pages, `main`, root). All internal links
+are relative so the subpath works; the shell uses a `{{root}}` placeholder that `site-shell.py` fills
+per page depth.
+
+Custom domain later: add `CNAME` with `dauntless.hunsterverse.net`, set the custom domain in Pages,
+then Cloudflare CNAME `dauntless` -> `eclipseknight.github.io` (proxy off for the first certificate).
+
+The `.nojekyll` file must stay, or Pages builds with Jekyll.
+
+Status pill CORS: the backend response carries `Access-Control-Allow-Origin: *` (the status endpoint
+is public). That is a Caddy `header_down` next to the reverse proxy for `dauntless.eclipseforge.xyz`;
+see `shattered-isles-launcher/deploy/caddy/dauntless.caddyfile`.
 
 ## Open decisions
 

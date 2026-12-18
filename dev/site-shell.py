@@ -2,7 +2,7 @@
 """Regenerate the shared header and footer on every page from dev/shell/.
 
 Usage:
-  python3 dev/site-shell.py          # rewrite pages
+  python3 dev/site-shell.py          # rewrite pages ({{root}} becomes ../ per depth)
   python3 dev/site-shell.py --check  # report pages that are stale
 
 Markers in each page:
@@ -36,11 +36,14 @@ def build(path: Path) -> tuple[str, bool]:
         return html, False
     rel = path.relative_to(ROOT).as_posix()
     key = PAGES.get(rel, {}).get("nav", "")
-    nav = NAV
+    depth = len(rel.split("/")) - 1
+    prefix = "../" * depth
+    nav = NAV.replace("{{root}}", prefix)
+    footer = FOOTER.replace("{{root}}", prefix)
     if key:
         nav = nav.replace(f'data-nav="{key}"', f'data-nav="{key}" aria-current="page"')
     html = HEADER_RE.sub(lambda m: m.group(1) + "\n" + nav + "\n" + m.group(2), html)
-    html = FOOTER_RE.sub(lambda m: m.group(1) + "\n" + FOOTER + "\n" + m.group(2), html)
+    html = FOOTER_RE.sub(lambda m: m.group(1) + "\n" + footer + "\n" + m.group(2), html)
     return html, True
 
 
