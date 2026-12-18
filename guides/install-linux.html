@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install on Linux | Shattered Isles</title>
+<meta name="description" content="Set up the Shattered Isles launcher and Dauntless 1.14.7 under Wine on Linux.">
+<meta property="og:title" content="Install on Linux | Shattered Isles">
+<meta property="og:description" content="Wine, prefix, launcher, runtime, first hunt.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<header class="site-nav">
+<!-- shell:header:start -->
+<div class="wrap">
+  <a class="brand" href="/" aria-label="Shattered Isles home"><span class="brand-mark">SI</span><span>Shattered Isles</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <nav class="navlinks" id="navlinks" aria-label="Site">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/play.html" data-nav="play">Play</a>
+    <a href="/guides.html" data-nav="guides" aria-current="page">Guides</a>
+    <a href="/changelog.html" data-nav="changelog">Changelog</a>
+    <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-status" id="navStatus" data-state="loading" href="/play.html#connect" title="Server status">
+      <span class="dot"></span><span class="label">checking</span>
+    </a>
+  </div>
+</div>
+<!-- shell:header:end -->
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Guide · Linux</div>
+    <h1>Install on Linux</h1>
+    <p class="lead">The launcher is native. Only the game runs under Wine.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-head"><h2>What you need</h2></div>
+      <div class="panel-body">
+        <ul style="margin:0;padding-left:20px">
+          <li>Your own copy of Dauntless 1.14.7 (build 647472).</li>
+          <li>Wine 10 or newer (Wine 11 recommended).</li>
+          <li>The Shattered Isles launcher (AppImage or deb).</li>
+          <li>A working GPU driver; the server is remote, your PC still renders the game.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="steps" style="margin-top:26px">
+      <li>
+        <h3>Install Wine</h3>
+        <p>Use your distribution's Wine or WineHQ's stable build. Check it with:</p>
+        <pre><code>wine --version</code></pre>
+      </li>
+      <li>
+        <h3>Create a prefix</h3>
+        <p>Keep the game's prefix separate from anything else. The first run creates it.</p>
+        <pre><code>export WINEPREFIX="$HOME/.local/share/shattered-isles/wine"
+wineboot -u
+winetricks -q vcrun2022 d3dcompiler_47</code></pre>
+        <p class="small muted">The game also ships its own VC runtime DLLs; installing them in the prefix avoids the occasional missing-DLL dialog.</p>
+      </li>
+      <li>
+        <h3>Install the launcher</h3>
+        <p>Make the AppImage executable, or install the deb. Start it from your application menu.</p>
+        <pre><code>chmod +x Shattered-Isles-Launcher-*.AppImage
+./Shattered-Isles-Launcher-*.AppImage</code></pre>
+      </li>
+      <li>
+        <h3>Point it at the server</h3>
+        <p>Open <b>Server</b>, press <b>Use dauntless.eclipseforge.xyz</b>, and set the Wine binary and the prefix from step 2.</p>
+      </li>
+      <li>
+        <h3>Create your account and pick the game</h3>
+        <p>Enter a display name, email and password, press <b>Create account</b>. Then set <b>Game folder</b> to the folder that contains <code>Archon</code>.</p>
+      </li>
+      <li>
+        <h3>Install the runtime and play</h3>
+        <p>Press <b>Install / repair runtime</b>. The launcher verifies the signed DLLs and places them beside the game. Then press <b>Play</b>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Troubleshooting</h2>
+    <details class="fold"><summary>The window is black or does not appear</summary><p class="small muted" style="margin-top:8px">Check that your Wine prefix has the game's runtime installed, and that the launcher's Wine binary points at the same Wine you used for the prefix. Windows in Wine sometimes need a virtual desktop: set <code>WINE_VIRTUAL_DESKTOP=1920x1080</code> in the environment before launch.</p></details>
+    <details class="fold"><summary>Sign-in fails with a network error</summary><p class="small muted" style="margin-top:8px">The launcher talks to the server over HTTPS. Check that <code>dauntless.eclipseforge.xyz</code> opens in a browser and that your clock is correct.</p></details>
+    <details class="fold"><summary>The client launches but cannot find a world</summary><p class="small muted" style="margin-top:8px">Worlds use UDP 8780-8790. A firewall or VPN that drops UDP will let you reach Ramsgate and fail every hunt.</p></details>
+    <details class="fold"><summary>I want to play offline</summary><p class="small muted" style="margin-top:8px">The launcher's Play page also drives Dauntless Forever packages (1.14.7 and 1.6.2) on your own PC, with no server involved. Pick the version in the strip at the top and use the install button for builds you do not have yet.</p></details>
+  </div>
+</section>
+
+<p class="wrap small"><a href="/guides.html">&larr; All guides</a></p>
+</main>
+
+<footer class="site-footer">
+<!-- shell:footer:start -->
+<div class="wrap">
+  <div>Shattered Isles is an unofficial community server. Not affiliated with Phoenix Labs or its successors. Dauntless assets belong to their owners.</div>
+  <div><a href="/changelog.html">Changelog</a> &middot; <a href="https://github.com/EclipseKnight" rel="noopener">Source (AGPL-3.0)</a></div>
+</div>
+<!-- shell:footer:end -->
+</footer>
+<script src="/js/nav.js?v=1"></script>
+</body>
+</html>

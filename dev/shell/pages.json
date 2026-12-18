@@ -1,0 +1,10 @@
+{
+  "index.html": { "nav": "home" },
+  "play.html": { "nav": "play" },
+  "guides.html": { "nav": "guides" },
+  "guides/install-linux.html": { "nav": "guides" },
+  "guides/install-windows.html": { "nav": "guides" },
+  "changelog.html": { "nav": "changelog" },
+  "credits.html": { "nav": "" },
+  "404.html": { "nav": "" }
+}

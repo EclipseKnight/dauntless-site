@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog | Shattered Isles</title>
+<meta name="description" content="What changed on the Shattered Isles Dauntless server and launcher.">
+<meta property="og:title" content="Changelog | Shattered Isles">
+<meta property="og:description" content="Every change, newest first.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<header class="site-nav">
+<!-- shell:header:start -->
+<div class="wrap">
+  <a class="brand" href="/" aria-label="Shattered Isles home"><span class="brand-mark">SI</span><span>Shattered Isles</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <nav class="navlinks" id="navlinks" aria-label="Site">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/play.html" data-nav="play">Play</a>
+    <a href="/guides.html" data-nav="guides">Guides</a>
+    <a href="/changelog.html" data-nav="changelog" aria-current="page">Changelog</a>
+    <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-status" id="navStatus" data-state="loading" href="/play.html#connect" title="Server status">
+      <span class="dot"></span><span class="label">checking</span>
+    </a>
+  </div>
+</div>
+<!-- shell:header:end -->
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Changelog</div>
+    <h1>What changed</h1>
+    <p class="lead">Newest first. Times are stored in UTC and shown in your time zone.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+
+    <details class="cl-day" open>
+      <summary><span class="cl-date">2026-11-21</span><span class="cl-rel">Server, website</span></summary>
+      <div class="cl-topics">Server · Website</div>
+
+      <section class="cl-topic">
+        <h3>Server</h3>
+        <ul>
+          <li><time class="cl-when" datetime="2026-11-21T02:40:00Z">2026-11-21 02:40</time> Backend and Director are live on a Linux VM with MongoDB storage.</li>
+          <li><time class="cl-when" datetime="2026-11-21T02:40:00Z">2026-11-21 02:40</time> Ramsgate and the Training Dojo boot under Wine and report ready.</li>
+          <li><time class="cl-when" datetime="2026-11-21T02:20:00Z">2026-11-21 02:20</time> Account registration and sign-in are open on dauntless.eclipseforge.xyz.</li>
+        </ul>
+      </section>
+
+      <section class="cl-topic">
+        <h3>Website</h3>
+        <ul>
+          <li><time class="cl-when" datetime="2026-11-21T03:00:00Z">2026-11-21 03:00</time> First version of this site: Play page, install guides and this changelog.</li>
+          <li><time class="cl-when" datetime="2026-11-21T03:00:00Z">2026-11-21 03:00</time> Server status pill in the header.</li>
+        </ul>
+      </section>
+
+      <section class="cl-topic">
+        <h3>Known issues</h3>
+        <ul>
+          <li>Public HTTPS is waiting on the edge vhost; the server is reachable on the local network only until then.</li>
+          <li>The public runtime build (custom to this server) is in progress; the launcher release is pending.</li>
+        </ul>
+      </section>
+    </details>
+
+    <details class="cl-day">
+      <summary><span class="cl-date">2026-11-20</span><span class="cl-rel">Launcher, server</span></summary>
+      <div class="cl-topics">Launcher · Server</div>
+
+      <section class="cl-topic">
+        <h3>Launcher</h3>
+        <ul>
+          <li><time class="cl-when" datetime="2026-11-20T22:00:00Z">2026-11-20 22:00</time> Shattered Isles launcher: Linux and Windows builds, Forever-style interface.</li>
+          <li><time class="cl-when" datetime="2026-11-20T22:00:00Z">2026-11-20 22:00</time> Version strip for 1.6.2, 1.12.0, 1.14.7 and 2.1.1, with per-build installs.</li>
+          <li><time class="cl-when" datetime="2026-11-20T21:00:00Z">2026-11-20 21:00</time> Mod manager (UE4SS), Game Rules editor and request capture for reverse engineering.</li>
+          <li><time class="cl-when" datetime="2026-11-20T21:00:00Z">2026-11-20 21:00</time> Server page: signed runtime install, account creation, sign-in and ticket launch.</li>
+        </ul>
+      </section>
+
+      <section class="cl-topic">
+        <h3>Server</h3>
+        <ul>
+          <li><time class="cl-when" datetime="2026-11-20T20:00:00Z">2026-11-20 20:00</time> Dedicated VM provisioned on Proxmox and the Mystic stack built from source.</li>
+          <li><time class="cl-when" datetime="2026-11-20T20:00:00Z">2026-11-20 20:00</time> Deployment kit: systemd units, Caddy and nginx configs, Wine wrapper, health and backup scripts.</li>
+        </ul>
+      </section>
+    </details>
+
+    <details class="cl-day">
+      <summary><span class="cl-date">2026-11-19</span><span class="cl-rel">Offline play</span></summary>
+      <div class="cl-topics">Offline</div>
+
+      <section class="cl-topic">
+        <h3>Offline</h3>
+        <ul>
+          <li><time class="cl-when" datetime="2026-11-19T18:00:00Z">2026-11-19 18:00</time> Dauntless Forever 1.14.7 and 1.6.2 run successfully under Wine, including Ramsgate and hunts.</li>
+        </ul>
+      </section>
+    </details>
+
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+<!-- shell:footer:start -->
+<div class="wrap">
+  <div>Shattered Isles is an unofficial community server. Not affiliated with Phoenix Labs or its successors. Dauntless assets belong to their owners.</div>
+  <div><a href="/changelog.html">Changelog</a> &middot; <a href="https://github.com/EclipseKnight" rel="noopener">Source (AGPL-3.0)</a></div>
+</div>
+<!-- shell:footer:end -->
+</footer>
+<script src="/js/nav.js?v=1"></script>
+<script src="/js/time.js?v=1"></script>
+</body>
+</html>

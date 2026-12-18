@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install on Windows | Shattered Isles</title>
+<meta name="description" content="Install the Shattered Isles launcher and join the Dauntless 1.14.7 server on Windows.">
+<meta property="og:title" content="Install on Windows | Shattered Isles">
+<meta property="og:description" content="Launcher install, game folder, runtime, first hunt.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<header class="site-nav">
+<!-- shell:header:start -->
+<div class="wrap">
+  <a class="brand" href="/" aria-label="Shattered Isles home"><span class="brand-mark">SI</span><span>Shattered Isles</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <nav class="navlinks" id="navlinks" aria-label="Site">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/play.html" data-nav="play">Play</a>
+    <a href="/guides.html" data-nav="guides" aria-current="page">Guides</a>
+    <a href="/changelog.html" data-nav="changelog">Changelog</a>
+    <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-status" id="navStatus" data-state="loading" href="/play.html#connect" title="Server status">
+      <span class="dot"></span><span class="label">checking</span>
+    </a>
+  </div>
+</div>
+<!-- shell:header:end -->
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Guide · Windows</div>
+    <h1>Install on Windows</h1>
+    <p class="lead">The simplest path: a per-user installer and the launcher handles the rest.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-head"><h2>What you need</h2></div>
+      <div class="panel-body">
+        <ul style="margin:0;padding-left:20px">
+          <li>Windows 10 or 11, 64-bit.</li>
+          <li>Your own copy of Dauntless 1.14.7 (build 647472).</li>
+          <li>The Shattered Isles launcher installer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="steps" style="margin-top:26px">
+      <li>
+        <h3>Install the launcher</h3>
+        <p>Run the installer. It installs for your user only and needs no administrator rights. Until the build is code-signed, SmartScreen warns: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+      </li>
+      <li>
+        <h3>Select the server</h3>
+        <p>Open the <b>Server</b> page and press <b>Use dauntless.eclipseforge.xyz</b>.</p>
+      </li>
+      <li>
+        <h3>Create your account</h3>
+        <p>Enter a display name (3 to 16 letters, numbers or underscores), email and password, then press <b>Create account</b>. You are signed in when it succeeds.</p>
+      </li>
+      <li>
+        <h3>Set your game folder</h3>
+        <p>Choose the folder that contains <code>Archon</code>. The launcher checks that it is 1.14.7 and can also offer to install that build into your games folder if you do not have it yet.</p>
+      </li>
+      <li>
+        <h3>Install the runtime</h3>
+        <p>Press <b>Install / repair runtime</b>. The launcher downloads the signed DLLs, verifies hashes and signatures, and copies them beside the game executable.</p>
+      </li>
+      <li>
+        <h3>Play</h3>
+        <p>Press <b>Play</b>. The game opens, signs in with a one-time ticket and lands in Ramsgate.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Troubleshooting</h2>
+    <details class="fold"><summary>Nothing happens when I press Play</summary><p class="small muted" style="margin-top:8px">Check that <b>Game folder</b> points at the folder that contains <code>Archon</code>, not at <code>Archon</code> itself, and that the runtime is installed (the runtime card should say installed).</p></details>
+    <details class="fold"><summary>The game asks for a login or shows an offline message</summary><p class="small muted" style="margin-top:8px">Sign out and back in on the Server page, then repair the runtime. Make sure you are launching through the launcher, not the game executable directly.</p></details>
+    <details class="fold"><summary>A firewall prompt appears</summary><p class="small muted" style="margin-top:8px">Allow it. The game needs outbound UDP 8780-8790 to reach the hunt servers.</p></details>
+    <details class="fold"><summary>I also want offline play</summary><p class="small muted" style="margin-top:8px">Use the version strip on the Play page: install 1.6.2 or 1.14.7 and play solo with the Dauntless Forever package. Offline saves stay on your PC and are separate from the server.</p></details>
+  </div>
+</section>
+
+<p class="wrap small"><a href="/guides.html">&larr; All guides</a></p>
+</main>
+
+<footer class="site-footer">
+<!-- shell:footer:start -->
+<div class="wrap">
+  <div>Shattered Isles is an unofficial community server. Not affiliated with Phoenix Labs or its successors. Dauntless assets belong to their owners.</div>
+  <div><a href="/changelog.html">Changelog</a> &middot; <a href="https://github.com/EclipseKnight" rel="noopener">Source (AGPL-3.0)</a></div>
+</div>
+<!-- shell:footer:end -->
+</footer>
+<script src="/js/nav.js?v=1"></script>
+</body>
+</html>
