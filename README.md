@@ -10,8 +10,10 @@ The server API stays at `https://dauntless.eclipseforge.xyz`, which is compiled 
 
 ## Status
 
-First scaffold. Pages: home, Play, Guides, Linux and Windows install guides, Changelog, Credits, 404.
-Server status pill reads `https://dauntless.eclipseforge.xyz/launcher/v1/status`.
+Live on GitHub Pages: `https://eclipseknight.github.io/dauntless-site/` (built, links verified).
+Pages: home, Play, Guides, Linux and Windows install guides, Changelog, Credits, 404.
+Server status pill reads `https://dauntless.eclipseforge.xyz/launcher/v1/status` and shows offline until
+the API is public.
 
 ## Local preview
 
