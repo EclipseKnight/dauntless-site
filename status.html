@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status | Shattered Isles</title>
+<meta name="description" content="Live status of the Shattered Isles Dauntless 1.14.7 server: online state, players in game and world readiness.">
+<meta property="og:title" content="Status | Shattered Isles">
+<meta property="og:description" content="Server online state, players in game and world readiness, checked every minute.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css?v=1">
+<link rel="stylesheet" href="css/dauntless.css?v=2">
+</head>
+<body class="public-page">
+<!-- shell:header:start -->
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Shattered Isles home"><img class="brand-logo" src="assets/brand/shattered-isles.svg" alt="Shattered Isles" /></a>
+    <div class="nav-status" data-state="loading">
+      <button type="button" class="nav-status-toggle" aria-expanded="false" aria-controls="nav-status-panel">
+        <span class="nav-status-dot" aria-hidden="true"></span><span class="nav-status-label">Server</span>
+      </button>
+      <div class="nav-status-panel" id="nav-status-panel" role="region" aria-label="Server status and how to connect" hidden>
+        <p class="nav-status-head"><span class="nav-status-dot" aria-hidden="true"></span><strong class="nav-status-title">Checking the server</strong></p>
+        <p class="nav-status-sub">Online state of the Dauntless 1.14.7 server, checked every minute.</p>
+        <h3 class="nav-status-h">Connect in the launcher</h3>
+        <table class="nav-status-connect">
+          <tbody>
+            <tr><th scope="row">Host</th><td><code>dauntless.eclipseforge.xyz</code></td><td><button type="button" class="nav-copy" data-copy="dauntless.eclipseforge.xyz">Copy</button></td></tr>
+            <tr><th scope="row">Worlds</th><td><code>UDP 8780-8790</code></td><td><button type="button" class="nav-copy" data-copy="8780-8790">Copy</button></td></tr>
+            <tr><th scope="row">Version</th><td><code>1.14.7</code></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="nav-status-links"><a href="play.html">Play</a><a href="guides.html">Guides</a><a href="https://github.com/EclipseKnight">GitHub</a></p>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+    <nav id="site-menu" aria-label="Main">
+      <a class="navlink" href="index.html" data-nav="home">Home</a>
+      <a class="navlink" href="play.html" data-nav="play">Play</a>
+      <a class="navlink" href="guides.html" data-nav="guides">Guides</a>
+      <a class="navlink" href="status.html" data-nav="status" aria-current="page">Status</a>
+      <a class="navlink" href="changelog.html" data-nav="changelog">Changelog</a>
+      <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<!-- shell:header:end -->
+
+<main id="content" class="sheet">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Status</li></ol></nav>
+
+  <h1>Server status</h1>
+  <p class="lead">Live checks for the Shattered Isles Dauntless 1.14.7 server, read from its public status endpoint every minute.</p>
+  <p class="meta">Source: <code>GET https://dauntless.eclipseforge.xyz/launcher/v1/status</code>. The same data feeds the Server pill in the header of every page.</p>
+
+  <div class="tile-grid status-grid" id="statusGrid" aria-live="polite">
+    <div class="tile">
+      <h3>Server</h3>
+      <p class="status-value" id="stState">Checking...</p>
+      <p class="tile-meta">Backend and persistence health.</p>
+    </div>
+    <div class="tile">
+      <h3>Players in game</h3>
+      <p class="status-value" id="stPlayers">-</p>
+      <p class="tile-meta">Unique accounts with a game or XMPP session in the last minute.</p>
+    </div>
+    <div class="tile">
+      <h3>Ramsgate</h3>
+      <p class="status-value" id="stRamsgate">-</p>
+      <p class="tile-meta">The persistent city hub.</p>
+    </div>
+    <div class="tile">
+      <h3>Training Dojo</h3>
+      <p class="status-value" id="stDojo">-</p>
+      <p class="tile-meta">The practice hub.</p>
+    </div>
+  </div>
+
+  <section class="panel" id="statusDetails">
+    <p class="kicker">Last check</p>
+    <h2 id="stHead">Reading the server</h2>
+    <p id="stText">Waiting for the status endpoint to answer.</p>
+    <div class="kv">
+      <div class="k">Build</div><div id="stBuild">647472</div>
+      <div class="k">Players</div><div id="stPlayersMeta">-</div>
+      <div class="k">Worlds</div><div id="stWorldsMeta">-</div>
+      <div class="k">Endpoint time</div><div id="stObserved">-</div>
+    </div>
+    <p class="tile-meta" id="stMeta">Checking the server.</p>
+  </section>
+
+  <section class="panel">
+    <p class="kicker">If something is down</p>
+    <h2>What the states mean</h2>
+    <ul>
+      <li><strong>Online</strong>: the backend answers, persistence is healthy and both hubs report ready.</li>
+      <li><strong>Degraded</strong>: sign-in works but one of the hubs is down; Ramsgate and the Dojo restart automatically and usually recover within a minute.</li>
+      <li><strong>Offline or unreachable</strong>: the API did not answer from your browser. Sign-in and saving will fail until it returns.</li>
+    </ul>
+    <p class="tile-meta">World traffic uses UDP 8780-8790, so a browser status check does not prove your own network allows the game ports. See the <a href="guides/install-linux.html">Linux</a> and <a href="guides/install-windows.html">Windows</a> guides if hunts fail while this page says Online.</p>
+  </section>
+</main>
+
+<!-- shell:footer:start -->
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Footer">
+      <div class="foot-col">
+        <h2 class="foot-head">Guides</h2>
+        <a href="play.html">Play</a>
+        <a href="guides/install-linux.html">Install on Linux</a>
+        <a href="guides/install-windows.html">Install on Windows</a>
+        <a href="guides/rules.html">Rules</a>
+        <a href="guides/faq.html">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Server</h2>
+        <a href="status.html">Status</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="play.html#connect">Connect</a>
+        <a href="credits.html">Credits</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Community</h2>
+        <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+        <a href="https://frontier.hunsterverse.net/" rel="noopener">Hunsterverse</a>
+      </div>
+    </nav>
+    <p>Shattered Isles, a Dauntless 1.14.7 private server. Not affiliated with Phoenix Labs or its successors.</p>
+  </div>
+</footer>
+<!-- shell:footer:end -->
+<script src="js/nav.js?v=2"></script>
+<script src="js/status.js?v=1"></script>
+</body>
+</html>

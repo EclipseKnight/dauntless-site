@@ -4,6 +4,9 @@
   "guides.html": { "nav": "guides" },
   "guides/install-linux.html": { "nav": "guides" },
   "guides/install-windows.html": { "nav": "guides" },
+  "guides/rules.html": { "nav": "guides" },
+  "guides/faq.html": { "nav": "guides" },
+  "status.html": { "nav": "status" },
   "changelog.html": { "nav": "changelog" },
   "credits.html": { "nav": "" },
   "404.html": { "nav": "" }

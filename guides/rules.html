@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules | Shattered Isles</title>
+<meta name="description" content="Rules, mod policy and enforcement for the Shattered Isles Dauntless private server.">
+<meta property="og:title" content="Rules | Shattered Isles">
+<meta property="og:description" content="What is expected on the Shattered Isles Dauntless server.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css?v=1">
+<link rel="stylesheet" href="../css/dauntless.css?v=2">
+</head>
+<body class="public-page">
+<!-- shell:header:start -->
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Shattered Isles home"><img class="brand-logo" src="../assets/brand/shattered-isles.svg" alt="Shattered Isles" /></a>
+    <div class="nav-status" data-state="loading">
+      <button type="button" class="nav-status-toggle" aria-expanded="false" aria-controls="nav-status-panel">
+        <span class="nav-status-dot" aria-hidden="true"></span><span class="nav-status-label">Server</span>
+      </button>
+      <div class="nav-status-panel" id="nav-status-panel" role="region" aria-label="Server status and how to connect" hidden>
+        <p class="nav-status-head"><span class="nav-status-dot" aria-hidden="true"></span><strong class="nav-status-title">Checking the server</strong></p>
+        <p class="nav-status-sub">Online state of the Dauntless 1.14.7 server, checked every minute.</p>
+        <h3 class="nav-status-h">Connect in the launcher</h3>
+        <table class="nav-status-connect">
+          <tbody>
+            <tr><th scope="row">Host</th><td><code>dauntless.eclipseforge.xyz</code></td><td><button type="button" class="nav-copy" data-copy="dauntless.eclipseforge.xyz">Copy</button></td></tr>
+            <tr><th scope="row">Worlds</th><td><code>UDP 8780-8790</code></td><td><button type="button" class="nav-copy" data-copy="8780-8790">Copy</button></td></tr>
+            <tr><th scope="row">Version</th><td><code>1.14.7</code></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="nav-status-links"><a href="../play.html">Play</a><a href="../guides.html">Guides</a><a href="https://github.com/EclipseKnight">GitHub</a></p>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+    <nav id="site-menu" aria-label="Main">
+      <a class="navlink" href="../index.html" data-nav="home">Home</a>
+      <a class="navlink" href="../play.html" data-nav="play">Play</a>
+      <a class="navlink" href="../guides.html" data-nav="guides" aria-current="page">Guides</a>
+      <a class="navlink" href="../status.html" data-nav="status">Status</a>
+      <a class="navlink" href="../changelog.html" data-nav="changelog">Changelog</a>
+      <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<!-- shell:header:end -->
+
+<main id="content" class="sheet">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../guides.html">Guides</a></li><li aria-current="page">Rules</li></ol></nav>
+
+  <h1>Server rules</h1>
+  <p class="lead">Shattered Isles is a small community server for Dauntless 1.14.7. These rules exist so hunts stay fair and accounts stay yours.</p>
+  <p class="meta">Last checked 19 December 2026. Back to <a href="../guides.html">all guides</a>.</p>
+
+  <h2>Play fair</h2>
+  <ul>
+    <li>One account per person. Do not share, buy, sell or lend accounts.</li>
+    <li>No cheating: no modified game code that changes stats, damage, drops, currency or other players' state, and no memory editors on the client.</li>
+    <li>Do not duplicate items, currency, entitlements or progress. If you find a duplication or progression bug, report it instead of using it.</li>
+    <li>Do not attack or tamper with the server, its API, its game servers or other players' connections.</li>
+    <li>Report bugs and crashes with as much detail as you can (what you were doing, the in-game time and any log lines you have).</li>
+  </ul>
+
+  <h2>Mods</h2>
+  <ul>
+    <li>Client-side visual, UI and quality-of-life mods are allowed if they do not change what the server sees.</li>
+    <li>Server-side mods and game-data changes are made by the operator only. Do not try to push server or game-data changes from a client.</li>
+    <li>The launcher includes optional UE4SS client mod toggles. Mods that add damage, resources, inventory items or bypass progression are not allowed.</li>
+    <li>Player-hosted realms are disabled. Use the dedicated worlds.</li>
+  </ul>
+
+  <h2>Names and chat</h2>
+  <ul>
+    <li>No harassment, hate speech, slurs, threats, doxxing or spam.</li>
+    <li>Do not impersonate the operator or another player.</li>
+    <li>Keep public chat readable; take long conversations and trade talk elsewhere.</li>
+    <li>Operators may rename or moderate accounts that break these rules.</li>
+  </ul>
+
+  <h2>Enforcement</h2>
+  <ul>
+    <li>Mistakes happen. A first minor issue is usually a warning or a mute.</li>
+    <li>Cheating, duplicating, tampering, account sharing or repeated abuse can lead to a ban with or without notice.</li>
+    <li>Progression gained through a bug or exploit can be removed without warning.</li>
+    <li>Account access changes, bans and deletions are recorded in the server audit log.</li>
+    <li>To appeal or report a problem, open an issue on <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a> or contact an operator in the community Discord.</li>
+  </ul>
+
+  <h2>Accounts and data</h2>
+  <ul>
+    <li>The server stores the email, password hash, character, inventory, progression and gameplay logs needed to run the game.</li>
+    <li>Your data is not sold. Operational logs are kept for troubleshooting and anti-abuse checks; backups are encrypted when copied off the server.</li>
+    <li>You can ask for your account to be deleted. Deletion removes the account and its character data; audit and safety records may be retained.</li>
+  </ul>
+
+  <section class="panel">
+    <p class="kicker">Not affiliated</p>
+    <h2>Dauntless belongs to Phoenix Labs and its successors</h2>
+    <p>Shattered Isles is a community preservation project. It is not approved by or affiliated with Phoenix Labs, and it does not distribute the game.</p>
+  </section>
+</main>
+
+<!-- shell:footer:start -->
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Footer">
+      <div class="foot-col">
+        <h2 class="foot-head">Guides</h2>
+        <a href="../play.html">Play</a>
+        <a href="../guides/install-linux.html">Install on Linux</a>
+        <a href="../guides/install-windows.html">Install on Windows</a>
+        <a href="../guides/rules.html">Rules</a>
+        <a href="../guides/faq.html">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Server</h2>
+        <a href="../status.html">Status</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../play.html#connect">Connect</a>
+        <a href="../credits.html">Credits</a>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Community</h2>
+        <a href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
+        <a href="https://frontier.hunsterverse.net/" rel="noopener">Hunsterverse</a>
+      </div>
+    </nav>
+    <p>Shattered Isles, a Dauntless 1.14.7 private server. Not affiliated with Phoenix Labs or its successors.</p>
+  </div>
+</footer>
+<!-- shell:footer:end -->
+<script src="../js/nav.js?v=2"></script>
+</body>
+</html>

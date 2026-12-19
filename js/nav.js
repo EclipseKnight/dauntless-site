@@ -66,18 +66,33 @@
     }
 
     try {
-      var cached = JSON.parse(sessionStorage.getItem("si.status") || "null");
+      var cached = JSON.parse(sessionStorage.getItem("si.status.v2") || "null");
       if (cached) paint(cached.state, cached.label, cached.head, cached.detail);
     } catch (e) { /* ignore */ }
+
+    var plural = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
+    var describe = function (j) {
+      var w = j && j.worlds;
+      var players = (j && typeof j.players === "number") ? plural(j.players, "player", "players") + " in game" : "";
+      if (!j || !j.online) {
+        return { state: "offline", label: "Offline", head: "Server offline", detail: "The status endpoint answered, but the server reports offline." };
+      }
+      var worlds = "world check unavailable";
+      if (w && w.known !== false) {
+        worlds = (w.ready || 0) + "/2 worlds ready: Ramsgate " + (w.ramsgate ? "up" : "down") + ", Dojo " + (w.trainingDojo ? "up" : "down") + ".";
+      }
+      if (w && w.known !== false && (w.ready || 0) < 2) {
+        return { state: "degraded", label: "Degraded", head: "Server online, worlds degraded", detail: "Build " + (j.supportedBuildChangelist || "1.14.7") + " · " + players + " · " + worlds };
+      }
+      return { state: "online", label: "Online", head: "Server online", detail: "Build " + (j.supportedBuildChangelist || "1.14.7") + " · " + players + " · " + worlds };
+    };
 
     var refresh = function () {
       fetch(API, { headers: { accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
         .then(function (j) {
-          var v = j && j.online
-            ? { state: "online", label: "Online", head: "Server online", detail: "Build " + (j.supportedBuildChangelist || "1.14.7") + " is answering. Worlds use UDP 8780-8790." }
-            : { state: "offline", label: "Offline", head: "Server offline", detail: "The status endpoint answered, but the server reports offline." };
-          sessionStorage.setItem("si.status", JSON.stringify(v));
+          var v = describe(j);
+          sessionStorage.setItem("si.status.v2", JSON.stringify(v));
           paint(v.state, v.label, v.head, v.detail);
         })
         .catch(function () {

@@ -51,3 +51,11 @@ html { color-scheme: dark; }
 
 /* Wider status panel on desktop so the host stays on one line. */
 @media (min-width: 700px) { .nav-status-panel { width: 390px; } }
+
+/* Live status page tiles and values. */
+.status-grid .status-value { margin: 8px 0 4px; font: 700 1.55rem/1.2 var(--font-body); color: var(--ink); letter-spacing: 0; }
+.status-grid .status-value.is-ok { color: #1f6b4f; }
+.status-grid .status-value.is-warn { color: #8a5a00; }
+.status-grid .status-value.is-bad { color: #a12e22; }
+.status-grid .tile-meta { margin-top: 2px; }
+#statusDetails .kv > div { padding: 7px 0; }

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css?v=1">
-<link rel="stylesheet" href="css/dauntless.css?v=1">
+<link rel="stylesheet" href="css/dauntless.css?v=2">
 </head>
 <body class="public-page">
 <!-- shell:header:start -->
@@ -41,6 +41,7 @@
       <a class="navlink" href="index.html" data-nav="home">Home</a>
       <a class="navlink" href="play.html" data-nav="play">Play</a>
       <a class="navlink" href="guides.html" data-nav="guides">Guides</a>
+      <a class="navlink" href="status.html" data-nav="status">Status</a>
       <a class="navlink" href="changelog.html" data-nav="changelog" aria-current="page">Changelog</a>
       <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
     </nav>
@@ -53,9 +54,53 @@
 
   <h1>Server changelog</h1>
   <p class="lead">Every update to Shattered Isles, newest first, by month and day. Each day groups its changes by topic, and each change shows when it went live.</p>
-  <p class="meta">Last update listed: 21 November 2026. Found a problem that isn't listed? Tell an operator on Discord or GitHub.</p>
+  <p class="meta">Last update listed: 19 December 2026. Found a problem that isn't listed? Tell an operator on Discord or GitHub.</p>
 
   <details class="cl-fold cl-fold-month" open>
+    <summary>December 2026</summary>
+    <section class="cl-month" id="m-2026-12" aria-labelledby="m-2026-12-h">
+      <h3 class="cl-month-title visually-hidden" id="m-2026-12-h">December 2026</h3>
+
+      <details class="cl-fold cl-fold-day" open>
+        <summary>Saturday 19 December 2026</summary>
+        <section class="cl-day" id="d-2026-12-19" aria-labelledby="d-2026-12-19-h">
+          <h4 class="cl-day-title visually-hidden" id="d-2026-12-19-h"><a class="cl-anchor" href="#d-2026-12-19">Saturday 19 December 2026</a></h4>
+          <p class="cl-topics"><a href="#d-2026-12-19-server">Server</a> · <a href="#d-2026-12-19-launcher">Launcher</a> · <a href="#d-2026-12-19-website">Website</a></p>
+
+          <section class="cl-topic" id="d-2026-12-19-server" aria-labelledby="d-2026-12-19-server-h">
+            <h5 class="cl-topic-title" id="d-2026-12-19-server-h"><a class="cl-anchor" href="#d-2026-12-19-server">Server</a></h5>
+            <ul>
+              <li><time class="cl-when" datetime="2026-12-18T18:00Z">18 Dec 2026, 18:00 UTC</time> <b>Public edge and world ports open.</b> HTTPS <code>dauntless.eclipseforge.xyz</code> and UDP 8780-8790 are live, so launcher sign-in and dedicated worlds work from the internet.</li>
+              <li><time class="cl-when" datetime="2026-12-19T04:40Z">19 Dec 2026, 04:40 UTC</time> <b>Signed runtime 0.1.0 published.</b> Client and server artifacts for build 647472 are served from the public runtime feed with Ed25519 signatures.</li>
+              <li><time class="cl-when" datetime="2026-12-19T13:44Z">19 Dec 2026, 13:44 UTC</time> <b>Real game data live.</b> Escalation (6 seasons, 111 talents), mastery objectives, Slayer's Path, the hunt tables, store catalogs and the daily fountain bundle are installed and loaded by the backend and Director.</li>
+              <li><time class="cl-when" datetime="2026-12-19T17:00Z">19 Dec 2026, 17:00 UTC</time> <b>Player-facing restarts.</b> A scheduled restart posts a launcher notice, waits until nobody is in game, restarts the server, checks readiness and posts a back-online notice.</li>
+              <li><time class="cl-when" datetime="2026-12-19T18:00Z">19 Dec 2026, 18:00 UTC</time> <b>Store and daily fountain verified.</b> All store sections list real offers: the free Ramsgate fountain grants 5 Flares and 250 Notes once per day, paid purchases debit the right currency and grant items, and insufficient funds are refused.</li>
+              <li><time class="cl-when" datetime="2026-12-19T18:15Z">19 Dec 2026, 18:15 UTC</time> <b>Live status for players.</b> The status endpoint now reports players in game, Ramsgate and the Training Dojo readiness, and the build. The new <a href="status.html">status page</a> shows it all and refreshes every minute.</li>
+              <li><time class="cl-when" datetime="2026-12-19T16:45Z">19 Dec 2026, 16:45 UTC</time> <b>Backups hardened.</b> Nightly backups cover the real game data, secrets and runtime feed, were restored into a scratch database successfully, and are copied encrypted off-site daily.</li>
+            </ul>
+          </section>
+
+          <section class="cl-topic" id="d-2026-12-19-launcher" aria-labelledby="d-2026-12-19-launcher-h">
+            <h5 class="cl-topic-title" id="d-2026-12-19-launcher-h"><a class="cl-anchor" href="#d-2026-12-19-launcher">Launcher</a></h5>
+            <ul>
+              <li><time class="cl-when" datetime="2026-12-19T09:15Z">19 Dec 2026, 09:15 UTC</time> <b>Hunsterverse Dauntless.</b> The launcher has its new name, desktop entries and AppImage, deb and Windows installer builds. The signed runtime install/repair checks hashes and signatures before placing DLLs beside the game.</li>
+              <li><time class="cl-when" datetime="2026-12-19T14:00Z">19 Dec 2026, 14:00 UTC</time> <b>Inventory page.</b> Signed-in players see their online character, inventory, active loadout and item names; signed out, it reads the local 1.14.7 save.</li>
+              <li><time class="cl-when" datetime="2026-12-19T16:30Z">19 Dec 2026, 16:30 UTC</time> <b>Server profiles and operator panel.</b> Presets for Hunsterverse and the official Mystic server, custom named profiles with their own saved sign-in, and an in-app operator panel to see online players and post launcher notices.</li>
+            </ul>
+          </section>
+
+          <section class="cl-topic" id="d-2026-12-19-website" aria-labelledby="d-2026-12-19-website-h">
+            <h5 class="cl-topic-title" id="d-2026-12-19-website-h"><a class="cl-anchor" href="#d-2026-12-19-website">Website</a></h5>
+            <ul>
+              <li><time class="cl-when" datetime="2026-12-19T18:20Z">19 Dec 2026, 18:20 UTC</time> <b>Status, rules and FAQ.</b> Added the live status page, a full rules and mod policy page, and an FAQ covering version, accounts, saves, resets, store and Linux/Steam Deck. Updated the install guides for Hunsterverse Dauntless and refreshed the changelog.</li>
+            </ul>
+          </section>
+        </section>
+      </details>
+    </section>
+  </details>
+
+  <details class="cl-fold cl-fold-month">
     <summary>November 2026</summary>
     <section class="cl-month" id="m-2026-11" aria-labelledby="m-2026-11-h">
       <h3 class="cl-month-title visually-hidden" id="m-2026-11-h">November 2026</h3>
@@ -81,7 +126,7 @@
               <li><time class="cl-when" datetime="2026-11-21T03:00Z">21 Nov 2026, 03:00 UTC</time> <b>First version of the site.</b> Home, Play, install guides, credits and this changelog.</li>
               <li><time class="cl-when" datetime="2026-11-21T03:00Z">21 Nov 2026, 03:00 UTC</time> <b>Server status in the header.</b> Shows whether the server is answering, checked every minute.</li>
             </ul>
-            <p class="cl-topics">Known issues: public HTTPS waits on the edge vhost, and the public runtime build is still in progress. The status indicator shows offline until the API is public.</p>
+            <p class="cl-topics">Known issues at the time: public HTTPS waited on the edge vhost and the public runtime was still in progress. Both were resolved on 18 and 19 December 2026.</p>
           </section>
         </section>
       </details>
@@ -139,9 +184,12 @@
         <a href="play.html">Play</a>
         <a href="guides/install-linux.html">Install on Linux</a>
         <a href="guides/install-windows.html">Install on Windows</a>
+        <a href="guides/rules.html">Rules</a>
+        <a href="guides/faq.html">FAQ</a>
       </div>
       <div class="foot-col">
         <h2 class="foot-head">Server</h2>
+        <a href="status.html">Status</a>
         <a href="changelog.html">Changelog</a>
         <a href="play.html#connect">Connect</a>
         <a href="credits.html">Credits</a>
@@ -156,6 +204,6 @@
   </div>
 </footer>
 <!-- shell:footer:end -->
-<script src="js/nav.js?v=1"></script>
+<script src="js/nav.js?v=2"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css?v=1">
-<link rel="stylesheet" href="css/dauntless.css?v=1">
+<link rel="stylesheet" href="css/dauntless.css?v=2">
 </head>
 <body class="public-page play-page">
 <!-- shell:header:start -->
@@ -41,6 +41,7 @@
       <a class="navlink" href="index.html" data-nav="home">Home</a>
       <a class="navlink" href="play.html" data-nav="play" aria-current="page">Play</a>
       <a class="navlink" href="guides.html" data-nav="guides">Guides</a>
+      <a class="navlink" href="status.html" data-nav="status">Status</a>
       <a class="navlink" href="changelog.html" data-nav="changelog">Changelog</a>
       <a class="navlink nav-cta" href="https://github.com/EclipseKnight" rel="noopener">GitHub</a>
     </nav>
@@ -69,11 +70,11 @@
         <code>UDP 8780-8790</code>
         <button type="button" class="copy-btn" data-copy="8780-8790">Copy</button>
       </div>
-      <p class="tile-meta">In the launcher: Server tab, then <b>Use dauntless.eclipseforge.xyz</b>.</p>
+      <p class="tile-meta">In the launcher: Server tab, then the <b>Hunsterverse Dauntless</b> profile (or the <b>Use dauntless.eclipseforge.xyz</b> preset).</p>
     </div>
     <div class="tile">
       <h3>Launcher</h3>
-      <p class="tile-meta">Release pending</p>
+      <p class="tile-meta">Hunsterverse Dauntless 0.1.0</p>
       <p class="tile-meta">Linux AppImage, deb and a Windows installer are built. Public downloads open with the first GitHub release.</p>
       <p class="tile-meta">Builds from source are in the project repository; see the <a href="guides.html">guides</a>.</p>
     </div>
@@ -84,7 +85,7 @@
     <h2>Install on Windows</h2>
     <ol class="steps">
       <li><div><strong>Install the launcher.</strong> Run the installer when the first release is out. It is per-user and needs no admin rights.</div></li>
-      <li><div><strong>Select the server.</strong> Open <b>Server</b> and press <b>Use dauntless.eclipseforge.xyz</b>.</div></li>
+      <li><div><strong>Select the server.</strong> Open <b>Server</b> and pick the <b>Hunsterverse Dauntless</b> profile (or press <b>Use dauntless.eclipseforge.xyz</b>).</div></li>
       <li><div><strong>Create your account.</strong> Enter a display name, email and password, then press <b>Create account</b>. You are signed in after it succeeds.</div></li>
       <li><div><strong>Point it at your game.</strong> Set <b>Game folder</b> to your Dauntless 1.14.7 folder (the one that contains <code>Archon</code>).</div></li>
       <li><div><strong>Install the runtime.</strong> Press <b>Install / repair runtime</b>. It downloads the signed DLLs and checks them before placing them beside the game.</div></li>
@@ -98,7 +99,7 @@
     <ol class="steps">
       <li><div><strong>Install the launcher.</strong> Use the AppImage or the deb when the first release is out. The launcher UI is native and needs no Wine.</div></li>
       <li><div><strong>Prepare Wine.</strong> Install Wine 10 or newer, then create a prefix for the game. A fresh prefix needs <code>vcrun2022</code> and <code>d3dcompiler_47</code>.</div></li>
-      <li><div><strong>Select the server.</strong> Open <b>Server</b>, press <b>Use dauntless.eclipseforge.xyz</b>, and set the Wine binary and prefix.</div></li>
+      <li><div><strong>Select the server.</strong> Open <b>Server</b>, pick the <b>Hunsterverse Dauntless</b> profile and set the Wine binary and prefix.</div></li>
       <li><div><strong>Account and game folder.</strong> Create your account on the same page and set <b>Game folder</b> to your 1.14.7 install.</div></li>
       <li><div><strong>Runtime and play.</strong> Press <b>Install / repair runtime</b>, then <b>Play</b>. The game runs under Wine.</div></li>
     </ol>
@@ -126,7 +127,7 @@
       <li>Player-hosted realms are off on this server for now. Use the dedicated worlds.</li>
       <li>Do not share your account. Report bugs instead of abusing them.</li>
     </ul>
-    <p class="tile-meta">Full rules page is coming. Until then these are the server rules.</p>
+    <p class="tile-meta">Full rules, mod policy and account data are on the <a href="guides/rules.html">rules page</a>; the <a href="guides/faq.html">FAQ</a> covers saves, resets, store and Linux.</p>
 
     <details class="fold"><summary><h3>Where do my characters live?</h3></summary><p>On the server, in its database. The launcher's offline mode keeps saves on your PC separately; the two do not mix.</p></details>
     <details class="fold"><summary><h3>Which version do I need?</h3></summary><p>Dauntless 1.14.7, build 647472. Other versions exist in the launcher for offline play only.</p></details>
@@ -144,9 +145,12 @@
         <a href="play.html">Play</a>
         <a href="guides/install-linux.html">Install on Linux</a>
         <a href="guides/install-windows.html">Install on Windows</a>
+        <a href="guides/rules.html">Rules</a>
+        <a href="guides/faq.html">FAQ</a>
       </div>
       <div class="foot-col">
         <h2 class="foot-head">Server</h2>
+        <a href="status.html">Status</a>
         <a href="changelog.html">Changelog</a>
         <a href="play.html#connect">Connect</a>
         <a href="credits.html">Credits</a>
@@ -161,7 +165,7 @@
   </div>
 </footer>
 <!-- shell:footer:end -->
-<script src="js/nav.js?v=1"></script>
+<script src="js/nav.js?v=2"></script>
 <script src="js/play.js?v=1"></script>
 </body>
 </html>
