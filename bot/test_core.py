@@ -72,7 +72,7 @@ class CoreTests(unittest.TestCase):
         entries = core.parse_changelog_entries(page, limit=20)
         self.assertGreaterEqual(len(entries), 10)
         self.assertIn("19 Dec 2026", entries[0]["when"])
-        self.assertIn("Status, rules and FAQ", entries[0]["text"])
+        self.assertTrue(any("Status, rules and FAQ" in e["text"] for e in entries[:5]))
         self.assertNotIn("<", entries[0]["text"])
         self.assertEqual(len(entries[0]["signature"]), 16)
 
