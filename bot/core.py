@@ -1,4 +1,4 @@
-"""Pure helpers for the Shattered Isles Discord bot (no discord.py import)."""
+"""Pure helpers for the Hunterverse Dauntless Discord bot (no discord.py import)."""
 from __future__ import annotations
 
 import hashlib
@@ -14,7 +14,7 @@ DEFAULT_STATUS_URL = "https://dauntless.eclipseforge.xyz/launcher/v1/status"
 DEFAULT_SITE_URL = "https://eclipseknight.github.io/dauntless-site/"
 DEFAULT_STATE_FILE = "/var/lib/dauntless-bot/state.json"
 
-USER_AGENT = "ShatteredIslesDiscordBot/1.0 (+https://eclipseknight.github.io/dauntless-site/)"
+USER_AGENT = "HunterverseDauntlessDiscordBot/1.0 (+https://eclipseknight.github.io/dauntless-site/)"
 
 
 def fetch_json(url: str, timeout: float = 12.0) -> Any:

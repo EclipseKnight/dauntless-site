@@ -1,6 +1,6 @@
-# Shattered Isles Discord bot
+# Hunterverse Dauntless Discord bot
 
-Discord bot for the Shattered Isles Dauntless server. It provides slash commands and posts
+Discord bot for the Hunterverse Dauntless server. It provides slash commands and posts
 availability changes and new changelog entries to channels you choose.
 
 ## Commands

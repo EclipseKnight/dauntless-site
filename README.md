@@ -1,4 +1,4 @@
-# Shattered Isles site
+# Hunterverse Dauntless site
 
 Static site for the Dauntless 1.14.7 community server, built the same way as the Hunsterverse
 MHF site (`EclipseKnight/hvmhfz.eclipseforge.xyz`), and wearing its theme: `css/styles.css` is the
@@ -34,7 +34,7 @@ guides/install-linux.html guides/install-windows.html guides/rules.html guides/f
 css/styles.css          theme copied from the Hunsterverse site
 css/dauntless.css       small additions (tile grid, status values, panel overrides, copy rows, checklist)
 js/nav.js js/play.js js/status.js
-assets/favicon.svg assets/brand/shattered-isles.svg
+assets/favicon.svg assets/brand/hunterverse-dauntless.svg
 dev/shell/{nav.html,footer.html,pages.json}
 dev/site-shell.py dev/check-site.py
 bot/                    Discord bot (status/changelog posts + slash commands), see bot/README.md
@@ -85,7 +85,7 @@ and changelog channel posts). It needs a Discord bot token and channel IDs; see 
 
 - Site hostname: `dauntless.hunsterverse.net` (proposed) or serve this site from the server VM at
   `dauntless.eclipseforge.xyz` root through Caddy.
-- Server display name: working name "Shattered Isles".
+- Server display name: working name "Hunterverse Dauntless".
 - Registration policy, mod policy, rules page.
 
 Plan and phases: `shattered-isles-launcher/docs/SITE.md`.

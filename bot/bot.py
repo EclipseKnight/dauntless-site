@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shattered Isles Discord bot: /status, /who, /connect, /changelog and status/changelog posts.
+"""Hunterverse Dauntless Discord bot: /status, /who, /connect, /changelog and status/changelog posts.
 
 Environment (see .env.example): DISCORD_BOT_TOKEN, optionally DISCORD_STATUS_CHANNEL_ID,
 DISCORD_CHANGELOG_CHANNEL_ID, DAUNTLESS_STATUS_URL, DAUNTLESS_SITE_URL, DAUNTLESS_STATE_FILE.
@@ -91,23 +91,23 @@ def status_embed(view: dict, title: str | None = None) -> discord.Embed:
     embed.add_field(name="Training Dojo", value=view["dojo_word"], inline=True)
     embed.add_field(name="Build", value=view["build"], inline=True)
     embed.add_field(name="Endpoint time", value=core.format_observed(view["observedAt"]), inline=False)
-    embed.set_footer(text="Shattered Isles · dauntless.eclipseforge.xyz")
+    embed.set_footer(text="Hunterverse Dauntless · dauntless.eclipseforge.xyz")
     return embed
 
 
 def changelog_embed(entries: list[dict]) -> discord.Embed:
     lines = core.changelog_lines(entries, limit=6)
     embed = discord.Embed(
-        title="Shattered Isles changelog",
+        title="Hunterverse Dauntless changelog",
         description="\n".join(lines) if lines else "No entries found.",
         color=COLORS["gold"],
         url=SITE_URL + "changelog.html",
     )
-    embed.set_footer(text="Shattered Isles · full history on the site")
+    embed.set_footer(text="Hunterverse Dauntless · full history on the site")
     return embed
 
 
-@bot.tree.command(name="status", description="Show the Shattered Isles server status")
+@bot.tree.command(name="status", description="Show the Hunterverse Dauntless server status")
 async def status_command(interaction: discord.Interaction) -> None:
     await interaction.response.defer()
     try:
@@ -140,17 +140,17 @@ async def who_command(interaction: discord.Interaction) -> None:
 
 @bot.tree.command(name="connect", description="Server address, ports and links")
 async def connect_command(interaction: discord.Interaction) -> None:
-    embed = discord.Embed(title="Connect to Shattered Isles", color=COLORS["gold"], url=SITE_URL + "play.html")
+    embed = discord.Embed(title="Connect to Hunterverse Dauntless", color=COLORS["gold"], url=SITE_URL + "play.html")
     embed.add_field(name="Server", value="`dauntless.eclipseforge.xyz`", inline=False)
     embed.add_field(name="Worlds", value="UDP `8780-8790`", inline=True)
     embed.add_field(name="Version", value="Dauntless `1.14.7` (build `647472`)", inline=True)
     embed.add_field(name="Launcher", value="**Hunsterverse Dauntless** · Server tab · Hunsterverse profile", inline=False)
     embed.add_field(name="Guides", value=f"[Install]({SITE_URL}guides.html) · [Rules]({SITE_URL}guides/rules.html) · [FAQ]({SITE_URL}guides/faq.html)", inline=False)
-    embed.set_footer(text="Shattered Isles · community server, not affiliated with Phoenix Labs")
+    embed.set_footer(text="Hunterverse Dauntless · community server, not affiliated with Phoenix Labs")
     await interaction.response.send_message(embed=embed)
 
 
-@bot.tree.command(name="changelog", description="Show the latest Shattered Isles changes")
+@bot.tree.command(name="changelog", description="Show the latest Hunterverse Dauntless changes")
 async def changelog_command(interaction: discord.Interaction) -> None:
     await interaction.response.defer()
     try:

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 64" width="460" height="64">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a8"/>
+      <stop offset="0.55" stop-color="#e8c877"/>
+      <stop offset="1" stop-color="#b78a33"/>
+    </linearGradient>
+  </defs>
+  <text x="4" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="1.5" fill="url(#brass)" textLength="448" lengthAdjust="spacingAndGlyphs">HUNTERVERSE DAUNTLESS</text>
+</svg>
