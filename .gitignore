@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 dev-shots/
 *.log
+bot/.venv/
+bot/.env
+bot/__pycache__/
+bot/*.pyc

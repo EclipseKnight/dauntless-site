@@ -12,9 +12,9 @@ The server API stays at `https://dauntless.eclipseforge.xyz`, which is compiled 
 ## Status
 
 Live on GitHub Pages: `https://eclipseknight.github.io/dauntless-site/` (built, links verified).
-Pages: home, Play, Guides, Linux and Windows install guides, Changelog, Credits, 404.
-Server status pill reads `https://dauntless.eclipseforge.xyz/launcher/v1/status` and shows offline until
-the API is public.
+Pages: home, Play, Guides, Linux and Windows install guides, Rules, FAQ, Status, Changelog, Credits, 404.
+The server status pill and the Status page read `https://dauntless.eclipseforge.xyz/launcher/v1/status`
+and show online state, players in game and Ramsgate/Training Dojo readiness. Changelog last updated 19 December 2026.
 
 ## Local preview
 
@@ -29,14 +29,15 @@ Open `http://127.0.0.1:8130/`.
 ## Layout
 
 ```
-index.html play.html guides.html changelog.html credits.html 404.html
-guides/install-linux.html guides/install-windows.html
+index.html play.html guides.html status.html changelog.html credits.html 404.html
+guides/install-linux.html guides/install-windows.html guides/rules.html guides/faq.html
 css/styles.css          theme copied from the Hunsterverse site
-css/dauntless.css       small additions (tile grid, panel overrides, copy rows, checklist)
-js/nav.js js/play.js
+css/dauntless.css       small additions (tile grid, status values, panel overrides, copy rows, checklist)
+js/nav.js js/play.js js/status.js
 assets/favicon.svg assets/brand/shattered-isles.svg
 dev/shell/{nav.html,footer.html,pages.json}
 dev/site-shell.py dev/check-site.py
+bot/                    Discord bot (status/changelog posts + slash commands), see bot/README.md
 ```
 
 ## Rules
@@ -71,9 +72,14 @@ then Cloudflare CNAME `dauntless` -> `eclipseknight.github.io` (proxy off for th
 
 The `.nojekyll` file must stay, or Pages builds with Jekyll.
 
-Status pill CORS: the backend response carries `Access-Control-Allow-Origin: *` (the status endpoint
-is public). That is a Caddy `header_down` next to the reverse proxy for `dauntless.eclipseforge.xyz`;
-see `shattered-isles-launcher/deploy/caddy/dauntless.caddyfile`.
+Status pill and status page CORS: the backend answers `/launcher/v1/status` with
+`Access-Control-Allow-Origin` for the configured allowed origins (`LAUNCHER_ALLOWED_ORIGINS`, currently
+`https://eclipseknight.github.io` and the future custom domain), not a wildcard. Unknown origins get 403.
+The response also carries `players`, `worlds` (`ramsgate`, `trainingDojo`, `ready`, `known`) and
+`observedAt`. No player names are public.
+
+Discord bot: `bot/` holds the gateway bot (`/status`, `/who`, `/connect`, `/changelog`, plus status
+and changelog channel posts). It needs a Discord bot token and channel IDs; see `bot/README.md`.
 
 ## Open decisions
 
