@@ -13,8 +13,14 @@ The server API stays at `https://dauntless.eclipseforge.xyz`, which is compiled 
 
 Live on GitHub Pages: `https://eclipseknight.github.io/dauntless-site/` (built, links verified).
 Pages: home, Play, Guides, Linux and Windows install guides, Rules, FAQ, Status, Changelog, Credits, 404.
+The Play page is a Frontier-style path checklist (Windows, Linux / Steam Deck, already-have-the-game,
+other versions) with installer slots, tick progress stored in localStorage `hunterverse.play`, reset
+buttons, server-settings copy buttons and troubleshooting folds. The one-click setup files are
+`HunterverseDauntlessSetup.exe` (NSIS wrapper around `install-hunterverse.ps1`) and
+`install-hunterverse.sh`, plus the launcher AppImage, deb and Windows installer, all in the public
+release `https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0` with SHA256SUMS.
 The server status pill and the Status page read `https://dauntless.eclipseforge.xyz/launcher/v1/status`
-and show online state, players in game and Ramsgate/Training Dojo readiness. Changelog last updated 19 December 2026.
+and show online state, players in game and Ramsgate/Training Dojo readiness. Changelog last updated 20 December 2026. `dev/check-site.py` also validates in-page and cross-page `#fragment` anchors.
 
 ## Local preview
 
@@ -32,7 +38,7 @@ Open `http://127.0.0.1:8130/`.
 index.html play.html guides.html status.html changelog.html credits.html 404.html
 guides/install-linux.html guides/install-windows.html guides/rules.html guides/faq.html
 css/styles.css          theme copied from the Hunsterverse site
-css/dauntless.css       small additions (tile grid, status values, panel overrides, copy rows, checklist)
+css/dauntless.css       small additions (tile grid, status values, panel overrides, copy rows, Play checklists and buttons)
 js/nav.js js/play.js js/status.js
 assets/favicon.svg assets/brand/hunterverse-dauntless.svg
 dev/shell/{nav.html,footer.html,pages.json}
