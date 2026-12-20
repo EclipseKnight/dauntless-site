@@ -144,7 +144,7 @@ async def connect_command(interaction: discord.Interaction) -> None:
     embed.add_field(name="Server", value="`dauntless.eclipseforge.xyz`", inline=False)
     embed.add_field(name="Worlds", value="UDP `8780-8790`", inline=True)
     embed.add_field(name="Version", value="Dauntless `1.14.7` (build `647472`)", inline=True)
-    embed.add_field(name="Launcher", value="**Hunsterverse Dauntless** · Server tab · Hunsterverse profile", inline=False)
+    embed.add_field(name="Launcher", value="**Hunterverse Dauntless** · Server tab · Hunterverse profile", inline=False)
     embed.add_field(name="Guides", value=f"[Install]({SITE_URL}guides.html) · [Rules]({SITE_URL}guides/rules.html) · [FAQ]({SITE_URL}guides/faq.html)", inline=False)
     embed.set_footer(text="Hunterverse Dauntless · community server, not affiliated with Phoenix Labs")
     await interaction.response.send_message(embed=embed)

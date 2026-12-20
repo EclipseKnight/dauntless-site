@@ -60,7 +60,7 @@
   <ul>
     <li>Your own copy of Dauntless 1.14.7 (build 647472).</li>
     <li>Wine 10 or newer (Wine 11 recommended).</li>
-    <li>The Hunsterverse Dauntless launcher (AppImage or deb).</li>
+    <li>The Hunterverse Dauntless launcher (AppImage or deb).</li>
     <li>A working GPU driver; the server is remote, your PC still renders the game.</li>
   </ul>
 
@@ -73,16 +73,16 @@ wineboot -u
 # optional: winetricks -q vcrun2022 d3dcompiler_47</code></pre>
       The game ships its own VC runtime DLLs, so a fresh Wine prefix usually works without winetricks. Install <code>vcrun2022</code> or <code>d3dcompiler_47</code> only if you see missing-DLL or shader dialogs.</li>
     <li><strong>Install the launcher.</strong> Make the AppImage executable, or install the deb. Start it from your application menu.
-      <pre><code>chmod +x Hunsterverse-Dauntless-*.AppImage
-./Hunsterverse-Dauntless-*.AppImage</code></pre></li>
-    <li><strong>Point it at the server.</strong> Open <b>Server</b>, pick the <b>Hunsterverse Dauntless</b> profile (or press <b>Use dauntless.eclipseforge.xyz</b>), and set the Wine binary and the prefix from step 2.</li>
+      <pre><code>chmod +x Hunterverse-Dauntless-*.AppImage
+./Hunterverse-Dauntless-*.AppImage</code></pre></li>
+    <li><strong>Point it at the server.</strong> Open <b>Server</b>, pick the <b>Hunterverse Dauntless</b> profile (or press <b>Use dauntless.eclipseforge.xyz</b>), and set the Wine binary and the prefix from step 2.</li>
     <li><strong>Create your account and pick the game.</strong> Enter a display name, email and password, press <b>Create account</b>. Then set <b>Game folder</b> to the folder that contains <code>Archon</code>.</li>
     <li><strong>Install the runtime and play.</strong> Press <b>Install / repair runtime</b>. The launcher verifies the signed DLLs and places them beside the game. Then press <b>Play</b>.</li>
   </ol>
 
   <h2>Troubleshooting</h2>
   <details class="fold"><summary><h3>The window is black or does not appear</h3></summary><p>Check that your Wine prefix has the game's runtime installed, and that the launcher's Wine binary points at the same Wine you used for the prefix. Windows in Wine sometimes need a virtual desktop: set <code>WINE_VIRTUAL_DESKTOP=1920x1080</code> in the environment before launch.</p></details>
-  <details class="fold"><summary><h3>The server list or profile will not save</h3></summary><p>Each server profile keeps its own URL, runtime key, runner paths and saved sign-in. Pick <b>Hunsterverse Dauntless</b>, press <b>Save &amp; check</b>, and use <b>Install / repair runtime</b> once for that profile.</p></details>
+  <details class="fold"><summary><h3>The server list or profile will not save</h3></summary><p>Each server profile keeps its own URL, runtime key, runner paths and saved sign-in. Pick <b>Hunterverse Dauntless</b>, press <b>Save &amp; check</b>, and use <b>Install / repair runtime</b> once for that profile.</p></details>
   <details class="fold"><summary><h3>Sign-in fails with a network error</h3></summary><p>The launcher talks to the server over HTTPS. Check that <code>dauntless.eclipseforge.xyz</code> opens in a browser and that your clock is correct.</p></details>
   <details class="fold"><summary><h3>The client launches but cannot find a world</h3></summary><p>Worlds use UDP 8780-8790. A firewall or VPN that drops UDP will let you reach Ramsgate and fail every hunt.</p></details>
   <details class="fold"><summary><h3>I want to play offline</h3></summary><p>The launcher's Play page also drives Dauntless Forever packages (1.14.7 and 1.6.2) on your own PC, with no server involved. Pick the version in the strip at the top and use the install button for builds you do not have yet.</p></details>
