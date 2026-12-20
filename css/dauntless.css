@@ -118,6 +118,14 @@ main.sheet figure:not(.hb-fig) img { width: 100%; height: auto; }
   font-size: 0.82rem;
   white-space: inherit;
 }
+.play-steps .btn,
+.play-slot .btn {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
 .play-steps .play-settings { max-width: 540px; }
 
 @media (max-width: 640px) {
