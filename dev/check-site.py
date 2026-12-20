@@ -44,7 +44,12 @@ for path in HTML:
     html = path.read_text()
 
     for href in HREF_RE.findall(html):
-        if href.startswith(("http://", "https://", "mailto:", "data:", "#")):
+        if href.startswith(("http://", "https://", "mailto:", "data:")):
+            continue
+        frag = href.split("#", 1)[1] if "#" in href else ""
+        if href.startswith("#"):
+            if frag and not re.search(r'\bid="' + re.escape(frag) + r'"', html):
+                errors.append(f"{rel}: broken fragment {href}")
             continue
         target = href.split("#")[0].split("?")[0]
         if not target:
@@ -57,6 +62,8 @@ for path in HTML:
             f = f / "index.html"
         if not f.exists():
             errors.append(f"{rel}: missing target {href}")
+        elif frag and f.suffix == ".html" and not re.search(r'\bid="' + re.escape(frag) + r'"', f.read_text()):
+            errors.append(f"{rel}: broken fragment {href}")
 
     header_match = re.search(r'<header class="site-nav">.*?</header>', html, re.S)
     current = header_match.group(0).count('aria-current="page"') if header_match else 0
