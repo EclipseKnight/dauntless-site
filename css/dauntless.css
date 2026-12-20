@@ -5,6 +5,9 @@ html { color-scheme: dark; }
 
 .brand-logo { height: 46px; }
 
+/* Setup guide screenshots: keep intrinsic aspect ratio when the theme sets width 100%. */
+main.sheet figure:not(.hb-fig) img { width: 100%; height: auto; }
+
 /* Grid of parchment tiles (the theme's own grids live inside .routes). */
 .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 0 0 30px; }
 .tile-grid .tile { display: flex; flex-direction: column; gap: 2px; }
