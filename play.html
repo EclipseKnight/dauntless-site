@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play | Hunterverse Dauntless</title>
-<meta name="description" content="How to join the Hunterverse Dauntless server on Windows or Linux.">
+<title>Play on Hunterverse | Hunterverse Dauntless</title>
+<meta name="description" content="Pick your path into Hunterverse Dauntless: one-click installer or step by step on Windows, Linux and Steam Deck, with copy buttons, checklists and troubleshooting.">
 <meta property="og:title" content="Play | Hunterverse Dauntless">
-<meta property="og:description" content="Launcher, account, runtime and first hunt.">
+<meta property="og:description" content="One-click setup or manual steps to play Dauntless 1.14.7 on Hunterverse.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css?v=1">
-<link rel="stylesheet" href="css/dauntless.css?v=3">
+<link rel="stylesheet" href="css/dauntless.css?v=6">
 </head>
 <body class="public-page play-page">
 <!-- shell:header:start -->
@@ -53,88 +53,226 @@
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Play</li></ol></nav>
 
   <header class="page-head">
-    <h1>Play</h1>
-    <p class="page-sub">Three short checklists. You need your own Dauntless 1.14.7 install, a Hunterverse Dauntless account and the launcher.</p>
+    <h1>Play on Hunterverse</h1>
+    <p class="page-sub">Pick your path. Each one is a checklist: tick a step when it is done and this browser remembers it. Every download is one click, and the server settings have a copy button.</p>
   </header>
 
-  <h2 id="connect">Connect</h2>
-  <div class="tile-grid">
-    <div class="tile">
-      <h3>Server</h3>
-      <p class="tile-meta">Dauntless 1.14.7, build 647472</p>
-      <div class="copy-row">
-        <code>dauntless.eclipseforge.xyz</code>
-        <button type="button" class="copy-btn" data-copy="dauntless.eclipseforge.xyz">Copy</button>
-      </div>
-      <div class="copy-row">
-        <code>UDP 8780-8790</code>
-        <button type="button" class="copy-btn" data-copy="8780-8790">Copy</button>
-      </div>
-      <p class="tile-meta">In the launcher: Server tab, then the <b>Hunterverse Dauntless</b> profile (or the <b>Use dauntless.eclipseforge.xyz</b> preset).</p>
+  <nav class="route-tiles play-paths" aria-label="Your path">
+    <a class="tile route-tile" href="#windows"><span><strong>Windows 10 / 11</strong><span class="tile-meta">One-click installer, or step by step from your own game copy.</span></span></a>
+    <a class="tile route-tile" href="#linux"><span><strong>Linux / Steam Deck</strong><span class="tile-meta">Installer script, AppImage or deb, and Wine.</span></span></a>
+    <a class="tile route-tile" href="#own-client"><span><strong>I already have the game</strong><span class="tile-meta">Install the launcher only and point it at 1.14.7.</span></span></a>
+    <a class="tile route-tile" href="#versions"><span><strong>Other versions</strong><span class="tile-meta">1.6.2 offline, archived downloads and the 1.12.0 status.</span></span></a>
+  </nav>
+
+  <section class="panel play-card" id="windows" data-card="windows" aria-labelledby="windows-title">
+    <div class="panel-head">
+      <h2 id="windows-title">Windows 10 / 11</h2>
+      <span class="panel-note play-progress" data-progress aria-live="polite"></span>
     </div>
-    <div class="tile">
-      <h3>Launcher</h3>
-      <p class="tile-meta">Hunterverse Dauntless 0.1.0</p>
-      <p class="tile-meta">Linux AppImage, deb and Windows installer are available from the latest GitHub release, with SHA256SUMS.</p>
-      <p class="tile-meta"><a class="btn btn-primary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/latest" rel="noopener">Download launcher 0.1.0</a></p>
+    <p class="note-text">64-bit Windows, about 17 GB free (15.4 GB game plus the download cache), and no administrator rights needed. If something goes wrong, open <a href="#windows-help">Troubleshooting</a> below the steps.</p>
+
+    <div class="play-slot" data-slot="installer" hidden>
+      <p><strong>One-click installer.</strong> Installs the launcher, downloads Dauntless 1.14.7 when it is missing, checks the executable, installs the signed Hunterverse runtime and opens the launcher with the Hunterverse profile ready. Then press <b>Create account</b> and <b>Play Online</b>. Windows SmartScreen warns because the installer is not code-signed yet: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+      <a class="btn btn-primary btn-small" data-slot-link href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/HunterverseDauntlessSetup.exe" rel="noopener">Download one-click installer</a>
     </div>
-  </div>
 
-  <section class="panel" id="windows">
-    <p class="kicker">Windows 10 / 11</p>
-    <h2>Install on Windows</h2>
-    <p><a class="btn btn-primary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/latest" rel="noopener">Download for Windows</a> <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0" rel="noopener">Release files and checksums</a></p>
-    <ol class="steps">
-      <li><div><strong>Install the launcher.</strong> Run the installer from the release page. It is per-user and needs no admin rights.</div></li>
-      <li><div><strong>Select the server.</strong> Open <b>Server</b> and pick the <b>Hunterverse Dauntless</b> profile (or press <b>Use dauntless.eclipseforge.xyz</b>).</div></li>
-      <li><div><strong>Create your account.</strong> Enter a display name, email and password, then press <b>Create account</b>. You are signed in after it succeeds.</div></li>
-      <li><div><strong>Point it at your game.</strong> Set <b>Game folder</b> to your Dauntless 1.14.7 folder (the one that contains <code>Archon</code>).</div></li>
-      <li><div><strong>Install the runtime.</strong> Press <b>Install / repair runtime</b>. It downloads the signed DLLs and checks them before placing them beside the game.</div></li>
-      <li><div><strong>Play.</strong> Press <b>Play</b>. The client starts, signs in and lands in Ramsgate.</div></li>
+    <ol class="play-steps">
+      <li data-step="win-installer">
+        <label><input type="checkbox" /> <span class="play-step-title">Run the one-click installer</span></label>
+        <p>Run <code>HunterverseDauntlessSetup.exe</code>. It installs the launcher for your user and downloads the game through Dauntless Forever's public downloader from Epic's CDN. The files land in <code>%LOCALAPPDATA%\HunterverseDauntless</code>. The game download is about 14.9 GB and is the slow part.</p>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/HunterverseDauntlessSetup.exe" rel="noopener">HunterverseDauntlessSetup.exe</a>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0" rel="noopener">Release files and checksums</a>
+      </li>
+      <li data-step="win-launcher">
+        <label><input type="checkbox" /> <span class="play-step-title">Or install the launcher only</span></label>
+        <p>If you already have Dauntless 1.14.7 or want to manage the game folder yourself, install just the launcher from the release. The launcher is native and includes its own UI, so it needs no Wine on Windows. The same steps with pictures are in the <a href="guides/picture-setup.html">picture setup guide</a>.</p>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/Hunterverse.Dauntless.Setup.0.1.0.exe" rel="noopener">Hunterverse.Dauntless.Setup.0.1.0.exe</a>
+        <a class="btn btn-secondary btn-small" href="guides/install-windows.html">Windows guide</a>
+      </li>
+      <li data-step="win-account">
+        <label><input type="checkbox" /> <span class="play-step-title">Create your free account</span></label>
+        <p>Open the launcher's <b>Server</b> page. The <b>Hunterverse Dauntless</b> profile is already selected. Enter a display name (3 to 16 letters, numbers or underscores), an email and a password, then press <b>Create account</b>. Registration is open and self-serve. You are signed in as soon as it succeeds.</p>
+      </li>
+      <li data-step="win-runtime">
+        <label><input type="checkbox" /> <span class="play-step-title">Confirm the signed runtime is installed</span></label>
+        <p>The one-click installer does this for you. For a manual setup, set <b>Game folder</b> to the folder that contains <code>Archon</code> and press <b>Install / repair runtime</b>. The runtime is <code>MysticParadox.dll</code> plus <code>winmm.dll</code>, checked against the server's Ed25519 signature before it is placed beside the game.</p>
+      </li>
+      <li data-step="win-play">
+        <label><input type="checkbox" /> <span class="play-step-title">Press Play Online</span></label>
+        <p>Open the <b>Play</b> page and press <b>Play Online</b>. The client opens with a one-time sign-in ticket and loads into Ramsgate. Hold Space through the tutorial prompt if this is your first character. The launcher keeps your online presence visible while the game runs.</p>
+      </li>
+      <li data-step="win-server" id="windows-settings">
+        <label><input type="checkbox" /> <span class="play-step-title">Server settings (already filled by the profile)</span></label>
+        <p>Use these if you add the server by hand instead of using the built-in Hunterverse profile.</p>
+        <div class="table-wrap">
+        <table class="data-table play-settings">
+          <thead><tr><th>Field</th><th>Value</th><th data-nosort>Copy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Name</th><td><code>Hunterverse Dauntless</code></td><td><button type="button" class="ghost-btn small" hidden data-copy="Hunterverse Dauntless" aria-label="Copy name">Copy</button></td></tr>
+            <tr><th scope="row">Host</th><td><code>dauntless.eclipseforge.xyz</code></td><td><button type="button" class="ghost-btn small" hidden data-copy="dauntless.eclipseforge.xyz" aria-label="Copy host">Copy</button></td></tr>
+            <tr><th scope="row">Version</th><td>Dauntless 1.14.7</td><td></td></tr>
+            <tr><th scope="row">Build</th><td><code>647472</code></td><td><button type="button" class="ghost-btn small" hidden data-copy="647472" aria-label="Copy build">Copy</button></td></tr>
+            <tr><th scope="row">Worlds</th><td>Ramsgate, Training Dojo, hunts</td><td></td></tr>
+            <tr><th scope="row">World ports</th><td><code>UDP 8780-8790</code></td><td><button type="button" class="ghost-btn small" hidden data-copy="8780-8790" aria-label="Copy UDP ports">Copy</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </li>
     </ol>
+
+    <button type="button" class="ghost-btn small play-reset" data-reset hidden>Clear the ticks in this section</button>
+
+    <div class="play-more">
+      <h3 class="play-more-head">More help</h3>
+      <details class="play-help" id="windows-help">
+        <summary>Troubleshooting Windows setup</summary>
+        <p><b>SmartScreen warns about the installer.</b> The Windows builds are unsigned for now. Check that the file came from the <a href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0" rel="noopener">release page</a>, then choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        <p><b>I already have Dauntless 1.14.7.</b> Run the installer's launcher-only EXE, or run the PowerShell script with <code>-GameDir "D:\Dauntless" -SkipGame</code>. The folder must contain <code>Archon</code> and its executable must match build 647472.</p>
+        <p><b>The runtime card says update available or not installed.</b> Open <b>Server</b>, set <b>Game folder</b> to the folder that contains <code>Archon</code>, then press <b>Install / repair runtime</b>. Repair replaces only the two runtime DLLs after verifying them.</p>
+        <p><b>The game opens but cannot reach a world.</b> Make sure the client is run through the launcher's <b>Play Online</b> button and that UDP 8780-8790 is not blocked. A VPN or a network that blocks UDP can reach the website and sign in but will time out when joining a hunt.</p>
+        <p><b>Where are my files?</b> The installer's cache and game live under <code>%LOCALAPPDATA%\HunterverseDauntless</code>, with its log at <code>install.log</code>. Launcher settings and the quick setup log live under <code>%APPDATA%\shattered-isles-launcher</code>. Online characters live in the server's database, not in your local save.</p>
+      </details>
+      <details class="play-help" id="windows-script">
+        <summary>Run the PowerShell setup by hand</summary>
+        <p>The one-click EXE carries the same script. If you want to see or rerun it, open PowerShell in the download folder and use either command:</p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\install-hunterverse.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-hunterverse.ps1 -GameDir "D:\Dauntless" -SkipGame</code></pre>
+        <p>The script reads the launcher and installer manifests from the same release, verifies their SHA-256 hashes, and verifies Dauntless 1.14.7's executable hash after the download. The full script is also in the release as <a href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0" rel="noopener">install-hunterverse.ps1</a> inside the setup EXE's source tree.</p>
+      </details>
+    </div>
   </section>
 
-  <section class="panel" id="linux">
-    <p class="kicker">Linux and Steam Deck</p>
-    <h2>Install on Linux</h2>
-    <p><a class="btn btn-primary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/latest" rel="noopener">Download for Linux</a> <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0" rel="noopener">Release files and checksums</a></p>
-    <ol class="steps">
-      <li><div><strong>Install the launcher.</strong> Download the AppImage or deb from the release page. The launcher UI is native and needs no Wine.</div></li>
-      <li><div><strong>Prepare Wine.</strong> Install Wine 10 or newer, then create a prefix for the game. A fresh prefix needs <code>vcrun2022</code> and <code>d3dcompiler_47</code>.</div></li>
-      <li><div><strong>Select the server.</strong> Open <b>Server</b>, pick the <b>Hunterverse Dauntless</b> profile and set the Wine binary and prefix.</div></li>
-      <li><div><strong>Account and game folder.</strong> Create your account on the same page and set <b>Game folder</b> to your 1.14.7 install.</div></li>
-      <li><div><strong>Runtime and play.</strong> Press <b>Install / repair runtime</b>, then <b>Play</b>. The game runs under Wine.</div></li>
+  <section class="panel play-card" id="linux" data-card="linux" aria-labelledby="linux-title">
+    <div class="panel-head">
+      <h2 id="linux-title">Linux / Steam Deck</h2>
+      <span class="panel-note play-progress" data-progress aria-live="polite"></span>
+    </div>
+    <p class="note-text">Native AppImage launcher, Wine 10 or newer for the Windows game client. On a Steam Deck, switch to Desktop Mode for the install. If a step fails, open <a href="#linux-help">Troubleshooting</a> below the steps.</p>
+
+    <div class="play-slot" data-slot="installer-linux" hidden>
+      <p><strong>One-click installer (Linux).</strong> Installs the AppImage, checks its SHA-256, creates a Wine prefix if needed, downloads Dauntless 1.14.7 when it is missing, installs the signed runtime through the launcher and opens it with the Hunterverse profile ready. It offers to install Wine on Arch, Debian/Ubuntu, Fedora and openSUSE. Read the script before running it; it is a plain shell script from the release.</p>
+      <a class="btn btn-primary btn-small" data-slot-link href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/install-hunterverse.sh" rel="noopener">Download install-hunterverse.sh</a>
+    </div>
+
+    <ol class="play-steps">
+      <li data-step="lin-installer">
+        <label><input type="checkbox" /> <span class="play-step-title">Run the one-click Linux script</span></label>
+        <p>Save <code>install-hunterverse.sh</code> from the release, then run it in a terminal. It asks before installing Wine if Wine is missing. Pass <code>--game-dir=/path/to/Dauntless</code> to reuse an existing 1.14.7 install, or <code>--wine-prefix=/path/to/prefix</code> to reuse a prefix.</p>
+<pre><code>curl -fL -o install-hunterverse.sh https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/install-hunterverse.sh
+bash install-hunterverse.sh</code></pre>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/install-hunterverse.sh" rel="noopener">install-hunterverse.sh</a>
+      </li>
+      <li data-step="lin-launcher">
+        <label><input type="checkbox" /> <span class="play-step-title">Or install only the launcher</span></label>
+        <p>Pick the universal AppImage or the Debian package. The launcher UI is native Electron and does not need Wine; Wine is only for the game client.</p>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/Hunterverse-Dauntless-0.1.0.AppImage" rel="noopener">Hunterverse-Dauntless-0.1.0.AppImage</a>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/hunterverse-dauntless_0.1.0_amd64.deb" rel="noopener">hunterverse-dauntless_0.1.0_amd64.deb</a>
+        <a class="btn btn-secondary btn-small" href="guides/install-linux.html">Linux guide</a>
+      </li>
+      <li data-step="lin-wine">
+        <label><input type="checkbox" /> <span class="play-step-title">Prepare Wine and a prefix</span></label>
+        <p>The script creates a prefix at <code>~/.local/share/hunterverse-dauntless/WinePrefix</code> and reuses an existing one when you pass <code>--wine-prefix</code>. A fresh prefix may need <code>vcrun2022</code> and <code>d3dcompiler_47</code> if you see missing-DLL or shader dialogs; the game ships most of its own runtime DLLs.</p>
+        <a class="btn btn-secondary btn-small" href="https://wiki.winehq.org/Download" rel="noopener">Get Wine</a>
+      </li>
+      <li data-step="lin-account">
+        <label><input type="checkbox" /> <span class="play-step-title">Create your free account</span></label>
+        <p>Open the launcher's <b>Server</b> page, confirm the <b>Hunterverse Dauntless</b> profile is selected, then enter a display name (3 to 16 letters, numbers or underscores), an email and a password and press <b>Create account</b>. Registration is open and self-serve.</p>
+      </li>
+      <li data-step="lin-runtime">
+        <label><input type="checkbox" /> <span class="play-step-title">Confirm Game folder and runtime</span></label>
+        <p>For a manual setup, set <b>Game folder</b> to the Dauntless 1.14.7 folder that contains <code>Archon</code> and press <b>Install / repair runtime</b>. The script does both when it launches the launcher. The downloaded game lives under <code>~/Games/HunterverseDauntless/Game1147</code> by default.</p>
+      </li>
+      <li data-step="lin-play">
+        <label><input type="checkbox" /> <span class="play-step-title">Press Play Online</span></label>
+        <p>On the <b>Play</b> page press <b>Play Online</b>. The game runs under Wine, signs in with a one-time ticket and enters Ramsgate. Hold Space through the first tutorial prompt if needed.</p>
+      </li>
     </ol>
+
+    <button type="button" class="ghost-btn small play-reset" data-reset hidden>Clear the ticks in this section</button>
+
+    <div class="play-more">
+      <h3 class="play-more-head">More help</h3>
+      <details class="play-help" id="linux-help">
+        <summary>Troubleshooting Linux and Steam Deck</summary>
+        <p><b>Wine is missing.</b> Install Wine 10 or newer with your package manager: <code>sudo pacman -S --needed wine</code> (Arch/CachyOS), <code>sudo apt install wine wine64</code> (Debian/Ubuntu), <code>sudo dnf install wine</code> (Fedora) or <code>sudo zypper install wine</code> (openSUSE). The script can run the right one for you on those distros.</p>
+        <p><b>AppImage does not start.</b> Make sure it is executable (<code>chmod +x Hunterverse-Dauntless-0.1.0.AppImage</code>). On a Steam Deck, run the installer in Desktop Mode and start the launcher from the application menu. AppImageLauncher users can launch through their menu entry.</p>
+        <p><b>No display or Steam Deck game mode.</b> Run the script from a Desktop Mode terminal. Game Mode needs the launcher added as a non-Steam game after setup.</p>
+        <p><b>Runtime or DLL errors.</b> Open <b>Server</b>, check the <b>Wine prefix</b> path, and press <b>Install / repair runtime</b>. If Wine reports a missing shader or C++ DLL, install <code>winetricks</code> and run <code>winetricks -q vcrun2022 d3dcompiler_47</code> in the same prefix, then reopen the launcher.</p>
+        <p><b>World timeout.</b> Sign-in works but hunts fail when UDP 8780-8790 is blocked or when your VPN drops UDP. Try a wired connection or another network.</p>
+      </details>
+      <details class="play-help" id="linux-script">
+        <summary>What the Linux script does</summary>
+        <p>It checks <code>curl</code>/<code>wget</code>, downloads the AppImage and checks its SHA-256 against the value published in the release, downloads Dauntless Forever's <code>manifest.exe</code> to fetch the 1.14.7 client when your game folder is empty, verifies the game executable, writes a desktop entry, then starts the launcher with <code>--quick-setup</code> so the runtime is installed with the built-in Hunterverse profile.</p>
+        <p>Useful options: <code>--game-dir=PATH</code>, <code>--wine-prefix=PATH</code>, <code>--no-launch</code> and <code>--dry-run</code>. Set <code>HV_ASSUME_YES=1</code> to skip the Wine install question. The script never uses sudo unless it is installing Wine, and it never deletes an existing game folder.</p>
+      </details>
+    </div>
   </section>
 
-  <section class="panel">
-    <p class="kicker">Checklist</p>
-    <h2>Your progress</h2>
-    <p class="tile-meta">Saved in this browser.</p>
-    <ul class="checklist">
-      <li><label><input type="checkbox" data-step="game" /> I have a Dauntless 1.14.7 install</label></li>
-      <li><label><input type="checkbox" data-step="launcher" /> The launcher is installed</label></li>
-      <li><label><input type="checkbox" data-step="account" /> I created an account and signed in</label></li>
-      <li><label><input type="checkbox" data-step="runtime" /> The runtime is installed</label></li>
-      <li><label><input type="checkbox" data-step="ramsgate" /> I reached Ramsgate</label></li>
-    </ul>
+  <section class="panel play-card" id="own-client" data-card="own-client" aria-labelledby="own-client-title">
+    <div class="panel-head">
+      <h2 id="own-client-title">I already have Dauntless 1.14.7</h2>
+      <span class="panel-note play-progress" data-progress aria-live="polite"></span>
+    </div>
+    <p class="note-text">Use this path if your own copy of Dauntless 1.14.7 (build 647472) is already on disk. The launcher does not need to download 15 GB of game files; it only needs the launcher, the signed runtime and an account.</p>
+    <ol class="play-steps">
+      <li data-step="own-launcher">
+        <label><input type="checkbox" /> <span class="play-step-title">Install the launcher for your platform</span></label>
+        <p>Choose the AppImage or deb on Linux, or the NSIS installer on Windows. The installer is per-user and needs no admin rights.</p>
+        <a class="btn btn-secondary btn-small" href="https://github.com/EclipseKnight/hunterverse-dauntless/releases/tag/v0.1.0" rel="noopener">Launcher downloads</a>
+        <a class="btn btn-secondary btn-small" href="guides/picture-setup.html">Picture guide</a>
+      </li>
+      <li data-step="own-folder">
+        <label><input type="checkbox" /> <span class="play-step-title">Point the launcher at your game folder</span></label>
+        <p>Open <b>Server</b>, pick the <b>Hunterverse Dauntless</b> profile and set <b>Game folder</b> to the folder that contains <code>Archon</code>. On Linux also set the Wine binary and prefix.</p>
+      </li>
+      <li data-step="own-runtime">
+        <label><input type="checkbox" /> <span class="play-step-title">Install the signed runtime</span></label>
+        <p>Press <b>Install / repair runtime</b>. The launcher checks the server's Ed25519 signature and SHA-256 for <code>MysticParadox.dll</code> and <code>winmm.dll</code> before placing them beside the game executable.</p>
+      </li>
+      <li data-step="own-account">
+        <label><input type="checkbox" /> <span class="play-step-title">Create your account and sign in</span></label>
+        <p>Enter a display name, email and password on <b>Server</b>, then press <b>Create account</b>. Registration is open and self-serve.</p>
+      </li>
+      <li data-step="own-play">
+        <label><input type="checkbox" /> <span class="play-step-title">Press Play Online</span></label>
+        <p>Open <b>Play</b>, confirm the private-server card shows <code>dauntless.eclipseforge.xyz</code> and <code>runtime 0.1.0</code>, then press <b>Play Online</b> and enter Ramsgate.</p>
+      </li>
+    </ol>
+    <button type="button" class="ghost-btn small play-reset" data-reset hidden>Clear the ticks in this section</button>
   </section>
 
-  <section class="panel">
-    <p class="kicker">Rules</p>
-    <h2>Rules and expectations</h2>
+  <section class="panel play-card-more" id="versions" aria-labelledby="versions-title">
+    <div class="panel-head">
+      <h2 id="versions-title">Other Dauntless versions</h2>
+      <span class="panel-note play-note">Online play here is 1.14.7 only</span>
+    </div>
+    <p class="note-text">The Hunterverse server, the signed runtime and the game data all target Dauntless 1.14.7 (changelist <code>647472</code>). Other clients will not connect to the public server. The launcher can still manage other builds offline when a compatible server package exists.</p>
+    <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Version</th><th>Build</th><th>Offline package</th><th>Online on Hunterverse</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1.14.7</strong></td><td><code>647472</code></td><td>Yes</td><td>Yes</td><td>Current server build; hunts, Mastery, store and seasons.</td></tr>
+        <tr><td><strong>1.6.2</strong></td><td><code>271281</code></td><td>Yes, solo offline</td><td>No</td><td>Offline only; not compatible with this server.</td></tr>
+        <tr><td><strong>1.12.0</strong></td><td><code>392819</code></td><td>No Forever package</td><td>No</td><td>Archived manifest; no package or server here.</td></tr>
+        <tr><td><strong>2.1.1</strong></td><td><code>682875</code></td><td>No</td><td>No</td><td>Manifest only; no server stack.</td></tr>
+        <tr><td><strong>Other archived builds</strong></td><td>16 manifests</td><td>No</td><td>No</td><td>Manifest archive only; no playable package here.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note-text">In the launcher, the <b>Play</b> page has build tabs for the current offline packages. The installer and play guide focus on 1.14.7 online, because that is the only online target that can connect today. See the <a href="guides/faq.html">FAQ</a> for account, save and reset details.</p>
+  </section>
+
+  <section class="panel play-card-more" aria-labelledby="help-title">
+    <div class="panel-head">
+      <h2 id="help-title">Rules and help</h2>
+    </div>
     <ul>
       <li>Play fair. Exploits, duping and tampering with the server are not welcome.</li>
-      <li>Mods are allowed on your own client unless they change what the server sees. Server-side mods are at the operator's discretion.</li>
+      <li>Client mods are allowed when they do not change what the server sees; server-side mods are at the operator's discretion.</li>
       <li>Player-hosted realms are off on this server for now. Use the dedicated worlds.</li>
       <li>Do not share your account. Report bugs instead of abusing them.</li>
     </ul>
-    <p class="tile-meta">Full rules, mod policy and account data are on the <a href="guides/rules.html">rules page</a>; the <a href="guides/faq.html">FAQ</a> covers saves, resets, store and Linux.</p>
-
-    <details class="fold"><summary><h3>Where do my characters live?</h3></summary><p>On the server, in its database. The launcher's offline mode keeps saves on your PC separately; the two do not mix.</p></details>
-    <details class="fold"><summary><h3>Which version do I need?</h3></summary><p>Dauntless 1.14.7, build 647472. Other versions exist in the launcher for offline play only.</p></details>
-    <details class="fold"><summary><h3>Does the runtime touch my game files?</h3></summary><p>It places <code>winmm.dll</code> and <code>MysticParadox.dll</code> beside the game executable, after checking the server's signatures. Repair replaces them with the signed copies.</p></details>
-    <details class="fold"><summary><h3>I cannot connect to a world.</h3></summary><p>You can sign in and reach Ramsgate but hunts fail: UDP 8780-8790 must reach the server. On networks that block UDP, try another network or a wired connection.</p></details>
+    <p class="note-text">Full rules and mod policy are on the <a href="guides/rules.html">rules page</a>. The <a href="guides/faq.html">FAQ</a> covers saves, resets, store, accounts and Linux, and the <a href="status.html">status page</a> shows live worlds and players. Setup screenshots are in the <a href="guides/picture-setup.html">picture guide</a>.</p>
   </section>
 </main>
 
@@ -169,6 +307,6 @@
 </footer>
 <!-- shell:footer:end -->
 <script src="js/nav.js?v=2"></script>
-<script src="js/play.js?v=1"></script>
+<script src="js/play.js?v=2"></script>
 </body>
 </html>

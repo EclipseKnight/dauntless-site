@@ -1,13 +1,124 @@
+/* Play page (play.html): the path checklists remember their ticks in this browser only
+   (localStorage under "hunterverse.play" as {"<step id>": true}). Slots for the one-click
+   installers are hidden unless their URLs are live. The copy buttons and reset buttons stay
+   hidden without JavaScript; every step and download still works without it. */
 (function () {
-  var KEY = "si.play";
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
-  document.querySelectorAll("input[data-step]").forEach(function (box) {
-    var id = box.getAttribute("data-step");
-    if (state[id]) box.checked = true;
-    box.addEventListener("change", function () {
-      state[id] = box.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  "use strict";
+
+  var KEY = "hunterverse.play";
+
+  var SLOTS = {
+    "installer":       { enabled: true, url: "https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/HunterverseDauntlessSetup.exe" },
+    "installer-linux": { enabled: true, url: "https://github.com/EclipseKnight/hunterverse-dauntless/releases/download/v0.1.0/install-hunterverse.sh" }
+  };
+
+  function readTicks() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY));
+      return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    } catch (e) { return {}; }
+  }
+
+  function writeTicks(ticks) {
+    try {
+      if (Object.keys(ticks).length) localStorage.setItem(KEY, JSON.stringify(ticks));
+      else localStorage.removeItem(KEY);
+    } catch (e) { /* storage blocked: ticks last for this page only */ }
+  }
+
+  function paint(card, ticks) {
+    var steps = card.querySelectorAll("[data-step]");
+    var done = 0;
+    steps.forEach(function (li) {
+      var on = ticks[li.getAttribute("data-step")] === true;
+      var box = li.querySelector('input[type="checkbox"]');
+      if (box) box.checked = on;
+      li.classList.toggle("is-done", on);
+      if (on) done += 1;
     });
-  });
+    var label = card.querySelector("[data-progress]");
+    if (label) label.textContent = done + " of " + steps.length + " done";
+  }
+
+  function copyText(text, button) {
+    var original = button.textContent;
+    function done(ok) {
+      button.textContent = ok ? "Copied" : "Select and copy it by hand";
+      setTimeout(function () { button.textContent = original; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    done(ok);
+  }
+
+  function openFromAddress() {
+    var id = location.href.split("#")[1];
+    if (!id) return;
+    try { id = decodeURIComponent(id); } catch (e) { return; }
+    var el = document.getElementById(id);
+    for (var d = el && el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) {
+      d.open = true;
+    }
+    if (el && el.closest("details")) el.scrollIntoView({ block: "start" });
+  }
+
+  function init() {
+    openFromAddress();
+    window.addEventListener("hashchange", openFromAddress);
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (link) setTimeout(openFromAddress, 0);
+    });
+
+    var ticks = readTicks();
+    document.querySelectorAll("[data-card]").forEach(function (card) {
+      paint(card, ticks);
+      card.querySelectorAll('[data-step] input[type="checkbox"]').forEach(function (box) {
+        box.addEventListener("change", function () {
+          var id = box.closest("[data-step]").getAttribute("data-step");
+          if (box.checked) ticks[id] = true; else delete ticks[id];
+          writeTicks(ticks);
+          paint(card, ticks);
+        });
+      });
+      var reset = card.querySelector("[data-reset]");
+      if (reset) {
+        reset.hidden = false;
+        reset.addEventListener("click", function () {
+          card.querySelectorAll("[data-step]").forEach(function (li) { delete ticks[li.getAttribute("data-step")]; });
+          writeTicks(ticks);
+          paint(card, ticks);
+        });
+      }
+    });
+
+    document.querySelectorAll("[data-copy]").forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () { copyText(button.getAttribute("data-copy"), button); });
+    });
+
+    document.querySelectorAll("[data-slot]").forEach(function (slot) {
+      var config = SLOTS[slot.getAttribute("data-slot")];
+      if (!config || config.enabled !== true || !/^https:\/\//.test(config.url)) return;
+      var link = slot.querySelector("[data-slot-link]");
+      if (!link) return;
+      link.href = config.url;
+      slot.hidden = false;
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

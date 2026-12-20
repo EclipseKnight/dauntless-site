@@ -47,6 +47,79 @@ main.sheet figure:not(.hb-fig) img { width: 100%; height: auto; }
 .checklist label { display: flex; align-items: flex-start; gap: 10px; color: var(--ink); font-size: 0.96rem; cursor: pointer; }
 .checklist input { margin-top: 5px; accent-color: var(--gold-ink); }
 
+/* Play checklist checkboxes: explicit light box + check mark so dark color-scheme does not look filled. */
+.play-steps input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 2px solid #7c5d2b;
+  border-radius: 3px;
+  background: #fffdf5;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.play-steps input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.12s ease-in-out;
+  box-shadow: inset 1em 1em #ffffff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.play-steps input[type="checkbox"]:checked {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.play-steps input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+.play-steps input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* Play panels: keep the theme's gold head-bar titles readable above the parchment body. */
+.panel .panel-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--gold-bright);
+  font: 700 1.02rem/1.3 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Play checklists: command blocks inside steps mirror the help folds and wrap on small screens. */
+.play-steps pre {
+  margin: 8px 0 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--code);
+  color: #f2e6c9;
+  border: 1px solid #3f2d1c;
+  border-left: 4px solid var(--gold);
+  border-radius: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.play-steps pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 0.82rem;
+  white-space: inherit;
+}
+.play-steps .play-settings { max-width: 540px; }
+
 @media (max-width: 640px) {
   .kv { grid-template-columns: 1fr; }
   .kv .k { padding-bottom: 0; border-bottom: 0; }
